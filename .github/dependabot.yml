@@ -6,12 +6,41 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # The @deepseek-ai/dsh-* runtime packages are peer-locked: each release
+    # declares exact-version peers on the rest of the family, so bumping one
+    # package alone leaves root and workspace manifests on mixed versions and
+    # `npm ci` fails with ERESOLVE (see PRs #16-#20, 2026-11-23). Group the
+    # family so every DSH release moves root + workspaces in a single PR.
+    groups:
+      deepseek-dsh:
+        patterns:
+          - "@deepseek-ai/dsh-*"
+    ignore:
+      # 0.3.0 is a breaking DSH runtime migration, not a drop-in patch: it needs
+      # a coordinated code migration and is tracked separately. 0.2.2-rc.*
+      # patch updates stay enabled (a grouped rc.5 bump was verified green).
+      - dependency-name: "@deepseek-ai/dsh-*"
+        update-types: ["version-update:semver-minor"]
+      # @deepseek-ai/cordis is pinned by the DSH family's `~4.1.0` peer range and
+      # has to move together with it, so a lone minor/major bump cannot resolve.
+      - dependency-name: "@deepseek-ai/cordis"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # CodeQL's init step writes a version-tagged config that analyze reads back,
+    # so a split bump hard-fails with "Loaded a configuration file for version
+    # X, but running version Y". Group all github/codeql-action/* steps
+    # (init, analyze, upload-sarif) so they move in lockstep in one PR.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
     # Actions are pinned to full commit SHAs; a major bump needs a manual
     # review of the new action, not an automatic PR.
     ignore:
