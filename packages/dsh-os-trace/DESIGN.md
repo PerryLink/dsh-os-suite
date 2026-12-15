@@ -219,4 +219,4 @@ for (const span of fromOtlp(otlp)) store.ingest(span)
 - `verifyBundle` 对未知 `format`/`version` 返回 `ok: false`，不做猜测性解析。
 - `core.js` 的公开函数：`createTraceStore`、`verifyBundle`、`canonicalJson`、`computeSpanHash`、`normalizeSpan`；语义变更按 semver 处理。
 - `ingest.js` 的公开入口：`createIngest`、`CORE_INGEST_EVENTS`、`FAMILY_INGEST_EVENTS`。`sign.js` 的公开入口：`signBundle`、`verifySignedBundle`、`signaturePayload`、`SIGN_ALG`、`SECRET_ENV`。`otlp.js` 的公开入口：`toOtlp`、`fromOtlp`、`OTLP_ATTR`、`OTLP_SCOPE_NAME`、`OTLP_DEFAULT_SERVICE_NAME`、`OTLP_SPAN_KIND`。`w3c.js` 的公开入口：`formatTraceparent`、`parseTraceparent`、`toTraceparent`、`fromTraceparent`、`TRACEPARENT_VERSION`、`TRACEPARENT_DEFAULT_FLAGS`；包 `exports` 提供 `./otlp`、`./w3c` 与 `./cli` 子路径。
-- 包要求 DSH `>=0.2.2-rc.3 <0.3.0`；DSH 事件 API 变化时，适配器单独发版，不改动已导出的 bundle 格式。
+- 包要求 DSH `>=0.2.2-rc.3 <0.4.0-0`（含 0.3.x 线）；DSH 事件 API 变化时，适配器单独发版，不改动已导出的 bundle 格式。
