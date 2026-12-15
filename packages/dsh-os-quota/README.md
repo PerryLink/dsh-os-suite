@@ -59,7 +59,7 @@ Once published, the same flow is:
 dsh plugin --profile quota add dsh-os-quota
 ```
 
-`package.json` declares `dsh.bundle.patch` and `engines.dsh` (`>=0.2.2-rc.3 <0.3.0`); check the range before installing into a different DSH release. The bundle patch inserts one plugin row (`dsh-os-quota`).
+`package.json` declares `dsh.bundle.patch` and `engines.dsh` (`>=0.2.2-rc.3 <0.4.0-0`); check the range before installing into a different DSH release. The bundle patch inserts one plugin row (`dsh-os-quota`).
 
 ## Tools
 

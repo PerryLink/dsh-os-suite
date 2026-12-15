@@ -21,7 +21,7 @@ Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.
 
 - **Node.js** `^22.19.0 || >=24.9.0` (the `engines.node` range). The 0.1.1 audit ran on Node 24.22.1; if you test the lower bound, state the exact version in your PR.
 - **npm** with workspace support. Run commands from the repository root.
-- **DSH peer:** `@deepseek-ai/dsh-tools` 0.2.2-rc.3 and `engines.dsh >=0.2.2-rc.3 <0.3.0`. `npm install` fetches the dev dependencies.
+- **DSH peer:** `@deepseek-ai/dsh-tools` (declared peer range admits the 0.3 line; dev pin `0.2.2-rc.5`) and `engines.dsh >=0.2.2-rc.3 <0.4.0-0`. `npm install` fetches the dev dependencies.
 
 ```sh
 npm install
