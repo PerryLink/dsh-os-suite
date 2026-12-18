@@ -8,7 +8,7 @@ This repository contains 6 治理层 packages. It is a community project, not af
 
 - **Lazy consensus**: proposals stay open for 7 days; silence means consent.
 - **Code changes**: one PR per concern; tests required; no unrelated refactors.
-- **Releases**: maintainer with release rights; version follows `VERSIONING.md` (next-suite) or semver 0.1.x (os-suite).
+- **Releases**: maintainer with release rights; version follows `VERSIONING.md` (next-suite) or semver 0.2.x (os-suite).
 - **Security**: follow `SECURITY.md`; do not open public issues for vulnerabilities.
 
 ## Roles

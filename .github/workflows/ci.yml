@@ -137,9 +137,10 @@ jobs:
           set -euo pipefail
           node scripts/smoke-pack.mjs
 
-  # Mounts the real DSH 0.2.2-rc.3 service packages (Cordis, ToolRuntime,
-  # NativeToolExecutor, SessionStore, SessionQuery) and checks the package
-  # seams against them. No model call and no API key are involved.
+  # Mounts the real DSH 0.3.0-rc.4 service packages (Cordis 4.2.1, ToolRuntime,
+  # NativeToolRegistry, SessionData, SessionStore, SessionProjectionRegistry,
+  # SQLite SessionQuery engine, TokenMeter) and checks the package seams
+  # against them. No model call and no API key are involved.
   host-integration:
     name: Host services integration (Linux, Node 24)
     runs-on: ubuntu-latest
@@ -173,7 +174,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      DSH_VERSION: '0.2.2-rc.3'
+      DSH_VERSION: '0.3.0-rc.4'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 

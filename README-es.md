@@ -9,7 +9,9 @@
 
 **Seis plugins de gobernanza para las capas que [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) no trae: traza causal, leases de espacio de trabajo, cuotas consultivas, puertas de evaluación, catálogo de capacidades y registro de servicios.**
 
-*Quién está corriendo, qué consume, por qué ocurrió algo, cómo reanudar tras un fallo, qué puede hacer X y si un cambio empeoró las cosas — 26 herramientas en seis paquetes con `defineTool`, lógica central sin red, 5 pruebas de integración con servicios del host, publicado como `0.2.5`.*
+*Quién está corriendo, qué consume, por qué ocurrió algo, cómo reanudar tras un fallo, qué puede hacer X y si un cambio empeoró las cosas — 26 herramientas en seis paquetes con `defineTool`, lógica central sin red, 5 pruebas de integración con servicios del host, versión actual `0.2.6`.*
+
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [English](README.md) · [简体中文](README-zh.md) · **Español** · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -20,7 +22,7 @@
 </div>
 
 > **Proyecto comunitario. Sin afiliación, patrocinio ni respaldo de DeepSeek.**
-> Apache-2.0. Sin SLA, sin garantía. MVP temprano, publicado como `0.2.5` en npm (2026-11-19).
+> Apache-2.0. Sin SLA, sin garantía. MVP temprano; npm latest es `0.2.5` (2026-11-19), versión actual `0.2.6` (2026-12-18).
 
 DSH ya tiene los órganos de un agent OS — sesiones, herramientas, bucle del agente, sandbox, aprobaciones, jobs, equipos, worktrees, MCP. Lo que le falta es el **sistema nervioso**: quién está corriendo, qué consume, por qué ocurrió algo, cómo reanudar tras un fallo, qué puede hacer X y si un cambio empeoró las cosas. Estos seis paquetes cubren esa capa, no otra piel de UI ni búsqueda de archivos.
 
@@ -45,19 +47,19 @@ DSH ya tiene los órganos de un agent OS — sesiones, herramientas, bucle del a
 
 *Estructura: seis paquetes → 26 herramientas → una capa de solo lectura; `trace_*` registra la cadena causal, `workspace_*` planifica y aplica cambios multiarchivo, `quota_*` decide la admisión, `eval_*` pone la puerta contra líneas base, `capability_*` responde qué puede hacer X y `service_*` rastrea puertos locales. Las etiquetas del diagrama son los nombres reales de herramientas y paquetes, así que la misma imagen sirve a los cinco idiomas.*
 
-## Estado (2026-11-15)
+## Estado (2026-12-18)
 
-- **276/276 pruebas pasan** (`npm test`; seis paquetes).
+- **288/288 pruebas pasan** (`npm test`; seis paquetes).
 - **Protección de rama**: `main` exige PR, los checks CI/CodeQL y una rama actualizada; force push y borrado están bloqueados.
 - **Procedencia del release**: los releases publicados en GitHub llevan un asset `.intoto.jsonl` generado a partir de las atestaciones de npm (manual desde `v0.2.4`, automático para releases futuros vía `.github/workflows/release-provenance.yml`).
 - **Autenticación del release**: npm Trusted Publishing (OIDC), verificado con el release `v0.2.5`; el secret `NPM_TOKEN` heredado ya se eliminó. Pasos e historial: [`docs/trusted-publishing.md`](docs/trusted-publishing.md).
-- **Integración con servicios del host**: cinco pruebas montan los paquetes reales de servicio de DSH `0.2.2-rc.3` (Cordis Context, ToolRuntime, NativeToolExecutor, SessionStore, SessionProjectionRegistry, SessionQuery, TokenMeter) y verifican la denegación de cuota, los spans de traza, las lecturas en vivo de eval y la presión del token-meter; ejecuta `npm run test:integration`.
+- **Integración con servicios del host**: cinco pruebas montan los paquetes reales de servicio de DSH `0.3.0-rc.4` (Cordis 4.2.1 Context, ToolRuntime, NativeToolRegistry, SessionData, SessionStore, SessionProjectionRegistry, motor SQLite de SessionQuery, TokenMeter) y verifican la denegación de cuota, los spans de traza, las lecturas en vivo de eval y la presión del token-meter; ejecuta `npm run test:integration`.
 - **Puerta de cobertura**: líneas 85%, funciones 80%, ramas 70% (`npm run test:coverage`).
 - **26 herramientas** se registran vía `defineTool`; las seis entradas importan y hacen `apply()` bajo un contexto Cordis falso.
 - **Nombres verificados**: `npm view <name>` → E404; búsqueda exacta de nombre en GitHub → 0 (2026-11-15). Ver [NAME-CHECK.md](NAME-CHECK.md).
 - **Auditoría previa al release**: [AUDIT.md](AUDIT.md) (histórico, 0.1.x); los tres hallazgos se corrigieron en 0.2.x.
-- **Instalación real verificada** en un `DSH_HOME` aislado: los seis tarballs se instalan vía `dsh plugin --profile web add`, y `--dump-config` lista las seis entradas.
-- **Publicado**: los seis paquetes en `0.2.5` en npm (2026-11-19).
+- **Instalación real verificada** en un `DSH_HOME` aislado: los seis tarballs se instalan vía `dsh plugin --profile web add`, y `--dump-config` lista las seis entradas (última verificación para `0.2.5`; el smoke de perfil de `0.2.6` está pendiente).
+- **Publicado**: npm latest es `0.2.5` (2026-11-19); la versión compatible `0.2.6` está preparada y pendiente de publicación (2026-12-18).
 
 ## Instalación
 
@@ -74,7 +76,7 @@ dsh plugin --profile web add dsh-os-registry
 
 ![dsh-os-suite ejecución de pruebas: la salida real de `node --test --test-reporter=tap` sobre los seis paquetes (288 pruebas, 288 pasan, 0 fallos, incluidos el fixture real de 637 spans y trace_why), luego 5 pruebas de integración con servicios del host y `npm run check:docs`](docs/assets/dsh-os-suite-demo.gif)
 
-*Animado: la salida real de `node --test --test-reporter=tap` sobre los seis paquetes (288 pruebas), `test:integration` (5 pruebas) y `npm run check:docs` en este checkout el 2026-11-21. La sección de estado conserva su instantánea del 2026-11-15.*
+*Animado: la salida real de `node --test --test-reporter=tap` sobre los seis paquetes (288 pruebas), `test:integration` (5 pruebas) y `npm run check:docs` en este checkout el 2026-11-21. La sección de estado refleja la actualización de compatibilidad del 2026-12-18.*
 
 
 ```sh
