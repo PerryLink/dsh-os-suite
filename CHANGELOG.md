@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.6] - 2026-12-18
+
+### Changed
+- Compatibility: declare DeepSeek Harness `0.3.0-rc.4` support in every package's `engines.dsh` (append `|| >=0.3.0-0 <0.4.0-0`; existing clauses kept), add the five-language README verification stamp (`dsh-v0.3.0-rc.4` / 2026-12-18), and refresh the README/RELEASE/CONTRIBUTING current-version notes.
+- Host-service integration: migrated `test/integration/host-services.test.js` to the DSH 0.3.0-rc.4 contracts — Cordis 4.2.1, `NativeToolRegistry`, `SessionData`/`SessionStore`, `SessionProjectionRegistry`, the SQLite `SessionQuery` engine, and `TokenMeter`; the five integration tests pass (5/5).
+- Dev dependencies: root DSH packages aligned to `0.3.0-rc.4` (removed `dsh-tool-executor-native`; added `dsh-tool-registry-native`, `dsh-session-store`, `dsh-session-data`, `dsh-session-data-persisted`, `dsh-session-query-sqlite`); subpackage devDeps `dsh-tools` → `0.3.0-rc.4`, Cordis `^4.2.1`; `package-lock.json` refreshed.
+- Docs/tooling: CONTRIBUTING dev pin, subpackage README version/engines notes, CI `DSH_VERSION` pin, and issue-template placeholders updated; `check:docs` expects six packages at `0.2.6`.
+
 ## [0.2.5] - 2026-11-19
 
 ### Changed

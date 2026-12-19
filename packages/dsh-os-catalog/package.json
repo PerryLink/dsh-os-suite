@@ -1,6 +1,6 @@
 {
   "name": "dsh-os-catalog",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Intent-based capability catalog for DSH tools, plugins and MCP servers.",
   "type": "module",
   "license": "Apache-2.0",
@@ -23,7 +23,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.9.0",
-    "dsh": ">=0.2.2-rc.3 <0.4.0-0"
+    "dsh": ">=0.2.2-rc.3 <0.4.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "author": "PerryLink",
   "repository": {
@@ -49,12 +49,12 @@
     "test": "node --test test/*.test.js"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/cordis": "^4.2.1",
     "@deepseek-ai/dsh-tools": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-rc.3 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.5"
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4"
   },
   "publishConfig": {
     "access": "public"

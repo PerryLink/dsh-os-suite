@@ -3,8 +3,7 @@
 How the six packages in this repo are tested, published with provenance, verified
 and rolled back.
 
-**Current state (2026-11-19):** all six packages are published at `0.2.5`.
-The next release must therefore use a new version, e.g. `0.2.6` / tag `v0.2.6`.
+**Current state (2026-12-18):** npm latest is `0.2.5` (published 2026-11-19); the repo is bumped to `0.2.6` in lockstep and the `0.2.6` compatibility release is pending publication / tag `v0.2.6`.
 
 - Packages: `dsh-os-catalog`, `dsh-os-eval`, `dsh-os-lease`, `dsh-os-quota`,
   `dsh-os-registry`, `dsh-os-trace` (`packages/*`).
@@ -120,7 +119,7 @@ macOS, plus the Node `22.19.0` lower bound on Linux:
 6. `node scripts/smoke-pack.mjs`.
 
 The separate `dsh-smoke` job (Linux only) packs all six workspaces, installs the
-tarballs into a throwaway `DSH_HOME` with `@deepseek-ai/dsh@0.2.2-rc.3`, and
+tarballs into a throwaway `DSH_HOME` with `@deepseek-ai/dsh@0.3.0-rc.4`, and
 requires `--dump-config` to contain exactly six `# == dsh-os-*` sections. The
 job prints the install/dump logs when a step fails and removes the temporary
 home afterwards.
@@ -177,10 +176,10 @@ Permissions are deliberately minimal: `contents: read` and `id-token: write`.
    real profile; `pnpm` must be on `PATH` because `dsh plugin` forwards to it):
    ```sh
    export DSH_HOME="$(mktemp -d)"
-   npx --yes @deepseek-ai/dsh@0.2.2-rc.3 plugin --profile web add \
+   npx --yes @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile web add \
      dsh-os-catalog@0.2.6 dsh-os-eval@0.2.6 dsh-os-lease@0.2.6 \
      dsh-os-quota@0.2.6 dsh-os-registry@0.2.6 dsh-os-trace@0.2.6
-   npx --yes @deepseek-ai/dsh@0.2.2-rc.3 --profile web --dump-config \
+   npx --yes @deepseek-ai/dsh@0.3.0-rc.4 --profile web --dump-config \
      | grep '^# == dsh-os-'
    ```
    The dump must print exactly six `# == dsh-os-*` lines. This is the same

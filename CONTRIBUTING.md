@@ -21,14 +21,14 @@ Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.
 
 - **Node.js** `^22.19.0 || >=24.9.0` (the `engines.node` range). The 0.1.1 audit ran on Node 24.22.1; if you test the lower bound, state the exact version in your PR.
 - **npm** with workspace support. Run commands from the repository root.
-- **DSH peer:** `@deepseek-ai/dsh-tools` (declared peer range admits the 0.3 line; dev pin `0.2.2-rc.5`) and `engines.dsh >=0.2.2-rc.3 <0.4.0-0`. `npm install` fetches the dev dependencies.
+- **DSH peer:** `@deepseek-ai/dsh-tools` (declared peer range admits the 0.3 line; dev pin `0.3.0-rc.4`) and `engines.dsh >=0.2.2-rc.3 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`. `npm install` fetches the dev dependencies (Cordis `4.2.1`, DSH `0.3.0-rc.4`).
 
 ```sh
 npm install
 npm test
 ```
 
-The suite currently reports 90 passing tests. The number may grow; the gate is **zero failures**, not a fixed count.
+The suite currently reports 288 passing tests, plus 5 host-service integration tests (run `npm run test:integration` after `npm install`). The number may grow; the gate is **zero failures**, not a fixed count.
 
 Check every source file for syntax errors:
 

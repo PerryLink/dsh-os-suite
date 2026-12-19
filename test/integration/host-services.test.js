@@ -4,10 +4,12 @@ import { readFileSync } from 'node:fs'
 import { Context } from '@deepseek-ai/cordis'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime, { defineTool } from '@deepseek-ai/dsh-tools'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import SessionStore from '@deepseek-ai/dsh-session'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { buildSessionHeader } from '@deepseek-ai/dsh-session'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
+import SessionStore from '@deepseek-ai/dsh-session-store'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionQuery from '@deepseek-ai/dsh-session-query'
+import SqliteSessionQueryEngine from '@deepseek-ai/dsh-session-query-sqlite'
 import TokenMeter from '@deepseek-ai/dsh-token-meter'
 import { createGovernor } from '../../packages/dsh-os-quota/src/core.js'
 import { createEnforcer } from '../../packages/dsh-os-quota/src/enforce.js'
@@ -18,10 +20,11 @@ import { createPressureGuard } from '../../packages/dsh-os-quota/src/pressure.js
 
 /**
  * These tests mount real `@deepseek-ai/*` services (Cordis Context, ToolRuntime,
- * NativeToolExecutor, SessionStore, SessionQuery) instead of the fake contexts
- * used by the unit suites. They do not call a model; they verify the package's
- * host seam (tools/pre-execute, tools/post-execute, sessionQuery.readSession)
- * against the pinned DSH 0.2.2-rc.3 service contracts.
+ * NativeToolRegistry, SessionData, SessionStore, SessionProjectionRegistry,
+ * SessionQuery SQLite engine, TokenMeter) instead of the fake contexts used by
+ * the unit suites. They do not call a model; they verify the package's host seam
+ * (tools/pre-execute, tools/post-execute, sessionQuery.readSession) against the
+ * DSH 0.3.0-rc.4 service contracts (Cordis 4.2.1).
  */
 
 const echo = defineTool({
@@ -53,11 +56,53 @@ const call = {
  */
 async function toolContext() {
   const ctx = new Context()
+  // SystemPrompt injects sessionProjections, which injects sessionData; mount
+  // the real data/store/projection stack so the tool stack becomes available.
+  await ctx.plugin(PersistedSessionDataService)
+  await ctx.plugin(SessionStore)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
-  await ctx.plugin(NativeToolExecutor)
+  await ctx.plugin(NativeToolRegistry)
   ctx.tools.register(echo)
   return ctx
+}
+
+/**
+ * Create a store-owned live Session through the real 0.3.0-rc.4 data/store
+ * contract: create SessionData with a seed, prepare the Session, flush, enter
+ * and announce it. The returned close() closes the data and detaches the
+ * session; callers dispose their Context after closing.
+ * @param {Context} ctx context with `sessionData` and `sessions` mounted.
+ * @param {object} header complete Session header from buildSessionHeader().
+ * @param {object[]} [seed] replay events copied into the new session log.
+ * @returns {Promise<{ session: object, close: () => Promise<void> }>}
+ */
+async function openLiveSession(ctx, header, seed = []) {
+  const data = await ctx.sessionData.create(header, { seed })
+  let session
+  try {
+    session = ctx.sessions.prepare(data, { mode: 'create' })
+    await data.flush()
+  } catch (error) {
+    await data.close().catch(() => {})
+    throw error
+  }
+  const detach = ctx.sessions.enter(session)
+  try {
+    ctx.sessions.announce(session)
+  } catch (error) {
+    detach()
+    await data.close().catch(() => {})
+    throw error
+  }
+  return {
+    session,
+    async close() {
+      await data.close().catch(() => {})
+      detach()
+    },
+  }
 }
 
 test('quota denies through the real ToolRuntime pipeline', async (t) => {
@@ -163,9 +208,15 @@ test('trace ingest captures spans from the real Cordis event bus', async (t) => 
 
 test('eval reads a live session through the real SessionStore and SessionQuery', async (t) => {
   const ctx = new Context()
+  let close = async () => {}
+  t.after(async () => {
+    await close()
+    await ctx.fiber.dispose()
+  })
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionStore)
-  await ctx.plugin(SessionQuery)
-  t.after(async () => { await ctx.fiber.dispose() })
+  await ctx.plugin(SessionProjectionRegistry)
+  await ctx.plugin(SqliteSessionQueryEngine, { path: ':memory:' })
 
   const fixture = new URL(
     '../../packages/dsh-os-eval/test/fixtures/session-success.jsonl',
@@ -188,16 +239,14 @@ test('eval reads a live session through the real SessionStore and SessionQuery',
     return out
   })
 
-  const session = ctx.sessions.create(header.id, {
-    seed: events,
-    meta: { cwd: process.cwd() },
-  })
+  const opened = await openLiveSession(ctx, buildSessionHeader(header.id, { cwd: header.cwd }), events)
+  close = opened.close
 
-  const snapshot = await ctx.sessionQuery.readSession(session.id)
+  const snapshot = await ctx.sessionQuery.readSession(opened.session.id)
   assert.equal(snapshot.session.id, header.id)
   assert.ok(snapshot.events.length >= events.length)
 
-  const parsed = await readLiveSession(ctx, session.id)
+  const parsed = await readLiveSession(ctx, opened.session.id)
   assert.equal(parsed.id, header.id)
   assert.equal(parsed.toolCalls.length, 1)
   assert.equal(parsed.toolCalls[0].tool, 'read')
@@ -209,12 +258,19 @@ test('eval reads a live session through the real SessionStore and SessionQuery',
 
 test('quota pressure guard reads the real token-meter service', async (t) => {
   const ctx = new Context()
+  let close = async () => {}
+  t.after(async () => {
+    await close()
+    await ctx.fiber.dispose()
+  })
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(TokenMeter)
-  t.after(async () => { await ctx.fiber.dispose() })
 
-  const session = ctx.sessions.create()
+  const opened = await openLiveSession(ctx, buildSessionHeader('pressure-probe'))
+  close = opened.close
+  const session = opened.session
   session.append('step/start', { turn: 1, step: 1 })
   session.append('request/context', { provider: 'mock', model: 'mock', contextWindow: 64_000 })
   session.append('assistant/attempt', {
