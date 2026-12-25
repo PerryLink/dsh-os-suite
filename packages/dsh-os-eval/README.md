@@ -1,5 +1,7 @@
 # dsh-os-eval
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > Regression eval gates for DSH agents: case definitions, baseline comparison and CI verdicts.
 
 **0.2.6 · pure ESM + JSDoc · Node 24+ · Apache-2.0**
