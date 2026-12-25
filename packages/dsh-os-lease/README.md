@@ -50,7 +50,7 @@ Once published, it is a standard DSH bundle:
 dsh plugin add dsh-os-lease
 ```
 
-Requirements: DSH `>=0.2.2-rc.3 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`, Node `^22.19.0 || >=24.9.0` (pure ESM
+Requirements: DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`, Node `^22.19.0 || >=24.9.0` (pure ESM
 JavaScript, JSDoc types, no build step).
 
 ## Tools

@@ -52,7 +52,7 @@ Once published, the normal install path will be:
 npm install dsh-os-eval
 ```
 
-The package requires a DSH version matching `>=0.2.2-rc.3 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` and
+The package requires a DSH version matching `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0` and
 `@deepseek-ai/dsh-tools` `0.3.0-rc.4`.
 
 ### Configure a suite

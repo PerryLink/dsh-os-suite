@@ -20,7 +20,7 @@
 
 ## 安装
 
-要求 Node.js 24+、DSH `>=0.2.2-rc.3 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`。包是纯 ESM JavaScript + JSDoc，无构建步骤。
+要求 Node.js 24+、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。包是纯 ESM JavaScript + JSDoc，无构建步骤。
 
 npm 发布后：
 
