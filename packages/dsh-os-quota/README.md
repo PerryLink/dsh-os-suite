@@ -1,5 +1,7 @@
 # dsh-os-quota
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 **Advisory token, job and disk budgets with admission decisions, opt-in pre-execute enforcement, and a context-pressure gate for DSH agents.**
 
 > Community project. **Not affiliated with, endorsed by, or maintained by DeepSeek.** Provided as-is, with no SLA. Licensed under Apache-2.0.
