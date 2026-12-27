@@ -254,3 +254,7 @@ node --test packages/dsh-os-quota/test/*.test.js
 ## License
 
 Apache-2.0 (declared in `package.json`). This is a community project and is not an official DeepSeek product.
+
+## DSH 兼容性
+
+- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`）。

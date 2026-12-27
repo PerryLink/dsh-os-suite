@@ -180,3 +180,7 @@ Apache-2.0，见 [package.json](./package.json)。无 SLA、无担保。
 
 这是社区项目，**不是 DeepSeek 官方项目**，与 DeepSeek 无隶属关系，也未获其背书。
 问题与改进请在本仓库提 issue / PR。
+
+## DSH 兼容性
+
+- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`）。

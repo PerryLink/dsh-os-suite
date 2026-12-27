@@ -377,3 +377,7 @@ node --check packages/dsh-os-trace/src/*.js
 [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)。Copyright 2026 dsh-os-suite contributors。
 
 这是社区项目，与 DeepSeek 无隶属关系，不是 DeepSeek 官方产品，不提供任何 SLA。DSH 本体及其 `@deepseek-ai/*` 包遵循其各自许可。
+
+## DSH 兼容性
+
+- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`）。

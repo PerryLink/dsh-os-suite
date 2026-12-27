@@ -513,5 +513,10 @@ export function apply(ctx, config = {}) {
 
   if (config.ingest !== false) {
     ingest.attach(ctx)
+    if (typeof ctx.effect === 'function') {
+      ctx.effect(() => () => {
+        ingest.detach?.()
+      }, 'dsh-os-trace: live ingest')
+    }
   }
 }

@@ -383,6 +383,12 @@ export function apply(ctx, config = {}) {
   )
 
   if (enforceEnabled || pressure !== null) enforcer.attach(ctx)
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => () => {
+      enforcer.detach?.()
+      meter?.detach?.()
+    }, 'dsh-os-quota: runtime hooks')
+  }
 
   // Keep apply()'s public return value (the governor) stable while exposing the
   // adapters for embedding/tests without changing enumerable shape.
