@@ -359,3 +359,7 @@ re-checks, and the dry-run/apply/rollback tool wiring).
 
 [Apache-2.0](./LICENSE). This is a community project, not an official DeepSeek
 product. It is provided as-is, with no SLA or support guarantee.
+
+## DSH 兼容性
+
+- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`）。

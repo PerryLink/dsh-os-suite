@@ -64,7 +64,7 @@ export function apply(ctx, config = {}) {
     ctx.effect(() => () => {
       for (const entry of watchers.values()) entry.watcher.detach()
       watchers.clear()
-    })
+    }, 'dsh-os-eval: live watchers')
   }
 
   ctx.tools.register(defineTool({
