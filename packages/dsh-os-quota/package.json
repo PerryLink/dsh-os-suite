@@ -32,6 +32,7 @@
     "deepseek",
     "dsh",
     "dsh-plugin",
+    "deepseek-harness",
     "agent",
     "budget",
     "quota",

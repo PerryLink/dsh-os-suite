@@ -39,6 +39,7 @@
     "deepseek",
     "dsh",
     "dsh-plugin",
+    "deepseek-harness",
     "agent",
     "capability",
     "catalog",

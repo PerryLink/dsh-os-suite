@@ -48,6 +48,7 @@
     "deepseek",
     "dsh",
     "dsh-plugin",
+    "deepseek-harness",
     "agent",
     "audit",
     "observability",
