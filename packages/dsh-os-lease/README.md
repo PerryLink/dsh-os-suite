@@ -39,7 +39,7 @@ when agents must share one workspace safely.
 
 ## Install
 
-The package is **published as `dsh-os-lease@0.2.5`; the current `0.2.6` release is pending publication**. From npm:
+The package is **published as `dsh-os-lease@0.2.6`; the current `0.2.7` release is pending publication**. From npm:
 
 ```sh
 npm install
