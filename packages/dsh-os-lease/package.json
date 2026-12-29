@@ -45,6 +45,7 @@
     "deepseek",
     "dsh",
     "dsh-plugin",
+    "deepseek-harness",
     "agent",
     "workspace",
     "lease",

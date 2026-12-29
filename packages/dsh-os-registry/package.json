@@ -42,6 +42,7 @@
     "deepseek",
     "dsh",
     "dsh-plugin",
+    "deepseek-harness",
     "agent",
     "service",
     "registry",
