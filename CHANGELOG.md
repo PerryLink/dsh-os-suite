@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.7] - 2026-12-29
+
+### Changed
+- Compatibility: align all six packages with DeepSeek Harness `0.4.0-rc.1` (engines/peer ranges and README notes), allow the Node 26 baseline, fix README i18n links, and align `dsh-plugin-start` to 0.4.0-rc.1.
+- Metadata: add the `deepseek-harness` keyword to all six packages for ecosystem discovery.
+- Release: bump all six workspaces to 0.2.7 in lockstep and refresh `package-lock.json`.
+
 ## [0.2.6] - 2026-12-18
 
 ### Changed

@@ -9,7 +9,7 @@
 >
 > Local service and port registry for dev servers started by DSH agents.
 
-**状态：0.2.6 兼容版本已准备（待发布）；npm 最新为 0.2.5。** 社区项目，非 DeepSeek 官方项目，Apache-2.0，无 SLA。
+**状态：0.2.7 兼容版本已准备（待发布）；npm 最新为 0.2.6。** 社区项目，非 DeepSeek 官方项目，Apache-2.0，无 SLA。
 
 ## 为什么
 
