@@ -1,4 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import { EvalError, createEvalStore } from './core.js'
 import { readLiveSession } from './live.js'
 import { readSessionFile, summarizeSession, summarizeTrajectory } from './session.js'
@@ -194,7 +195,7 @@ const WATCH_ACTIONS = new Set(['attach', 'status', 'detach'])
  * @param {EvalPluginConfig} [config] Plugin config from the bundle row.
  */
 export function apply(ctx, config = {}) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const options = config ?? {}
   const store = createEvalStore()
   /** @type {Map<string, object>} Latest recorded-session summary per case. */

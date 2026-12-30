@@ -1,4 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import { COSTS, HEALTHS, KINDS, createCatalog } from './core.js'
 
 export const name = 'dsh-os-catalog'
@@ -114,7 +115,7 @@ const registerOutputSchema = {
  * @param {{ capabilities?: object[] }} [config]
  */
 export function apply(ctx, config = {}) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   if (config === null || typeof config !== 'object' || Array.isArray(config)) {
     throw new TypeError('dsh-os-catalog: config must be an object')
   }

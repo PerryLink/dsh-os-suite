@@ -1,4 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import { createRegistry, DEFAULT_TTL_MS, RegistryError } from './core.js'
 
 export const name = 'dsh-os-registry'
@@ -91,7 +92,7 @@ function failure(error) {
  * @param {import('@deepseek-ai/cordis').Context} ctx
  */
 export function apply(ctx) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const registry = createRegistry()
   const disposers = []
   const registerTool = (def) => {

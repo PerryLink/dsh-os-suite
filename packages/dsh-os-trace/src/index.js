@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import {
   DEFAULT_WHY_DEPTH,
   MAX_WHY_DEPTH,
@@ -304,7 +305,7 @@ function loadJsonl(store, dataFile) {
  * @param {TracePluginConfig} [config]
  */
 export function apply(ctx, config = {}) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   if (config === undefined || config === null) config = {}
   if (typeof config !== 'object' || Array.isArray(config)) {
     throw new TraceError('INVALID_OPTIONS', 'dsh-os-trace config must be an object')

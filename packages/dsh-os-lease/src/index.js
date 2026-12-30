@@ -1,4 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import { createLeaseManager, LeaseError } from './core.js'
 import {
   APPLY_ERROR_CODES,
@@ -243,7 +244,7 @@ function renderJson(value) {
  * @param {{ apply?: boolean, root?: string, verifyBefore?: boolean, lockProvider?: object, lockTtlMs?: number, lockOwner?: string }} [config]
  */
 export function apply(ctx, config = {}) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   if (config === null || typeof config !== 'object' || Array.isArray(config)) {
     throw new TypeError('dsh-os-lease: config must be an object')
   }

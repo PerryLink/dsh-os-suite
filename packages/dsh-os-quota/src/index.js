@@ -1,4 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import { createGovernor } from './core.js'
 import { createEnforcer } from './enforce.js'
 import { attachTokenMeter, METER_DEDUPE_KEY, METER_EVENT_TYPES } from './meter.js'
@@ -361,7 +362,7 @@ function detachedPressureStats() {
  *   failed, killed and stopping jobs are never touched.
  */
 export function apply(ctx, config = {}) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const options = isRecord(config) ? config : {}
   const governor = createGovernor({
     now: options.now,
