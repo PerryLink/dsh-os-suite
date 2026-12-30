@@ -296,7 +296,7 @@ export function attachTokenMeter(ctx, options = {}) {
    * @returns {void}
    */
   function onSessionEvent(session, event) {
-    if (!attached) return
+    if (!attached || ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
     counters.events += 1
     if (!isObject(event)) {
       counters.skipped += 1

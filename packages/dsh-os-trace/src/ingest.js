@@ -1421,12 +1421,36 @@ export function createIngest(options) {
           turn,
           step,
         })
+      case 'tool/ptc-dispatch-start':
+      case 'tool/code-dispatch-start': {
+        const subCallId = directTextField(data, ['subCallId', 'callId'])
+        const parentCallId = directTextField(data, ['parentCallId', 'rootCallId'])
+        const normalized = subCallId !== undefined ? { ...data, callId: subCallId } : data
+        return startTool(normalized, {
+          source: 'session/event',
+          sessionId,
+          startMs: at,
+          parentId: parentCallId !== undefined ? `tool:${parentCallId}` : stepId,
+          turn,
+          step,
+        })
+      }
       case 'tool/result':
         return finishTool(data, data, {
           source: 'session/event',
           sessionId,
           endMs: at,
         })
+      case 'tool/ptc-dispatch':
+      case 'tool/code-dispatch': {
+        const subCallId = directTextField(data, ['subCallId', 'callId'])
+        const normalized = subCallId !== undefined ? { ...data, callId: subCallId } : data
+        return finishTool(normalized, normalized, {
+          source: 'session/event',
+          sessionId,
+          endMs: at,
+        })
+      }
       case 'approval/asked':
         return startApproval(data, {
           source: 'session/event',

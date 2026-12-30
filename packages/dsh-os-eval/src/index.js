@@ -7,9 +7,167 @@ import { createWatcher } from './watch.js'
 export const name = 'dsh-os-eval'
 export const inject = ['tools']
 
-const output = {
-  schema: { type: 'object', additionalProperties: true },
-  render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
+const renderJson = (_args, value) => [{ type: 'text', text: JSON.stringify(value) }]
+
+const runSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    caseId: { type: 'string', required: true },
+    output: { type: 'json' },
+    steps: { type: 'number', required: true },
+    tokens: { type: 'number', required: true },
+    latencyMs: { type: 'number', required: true },
+    status: { type: 'string', required: true, enum: ['PASS', 'FAIL'] },
+    reasons: { type: 'array', required: true, items: { type: 'string' } },
+  },
+}
+
+const baselineSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    caseId: { type: 'string' },
+    passRate: { type: 'number', required: true },
+    p50Tokens: { type: 'number', required: true },
+  },
+}
+
+const comparisonSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    caseId: { type: 'string', required: true },
+    baseline: baselineSchema,
+    run: { oneOf: [runSchema, { type: 'null' }], required: true },
+    passRate: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    baselinePassRate: { type: 'number', required: true },
+    passRateDelta: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    tokens: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    baselineP50Tokens: { type: 'number', required: true },
+    tokenRegression: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+  },
+}
+
+const trajectorySummarySchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    sessionId: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+    turns: { type: 'number', required: true },
+    messages: { type: 'number', required: true },
+    steps: { type: 'number', required: true },
+    tokens: { type: 'number', required: true },
+    latencyMs: { type: 'number', required: true },
+    paired: { type: 'number', required: true },
+    toolErrors: { type: 'number', required: true },
+    tools: { type: 'array', required: true, items: { type: 'string' } },
+  },
+}
+
+const evalRunOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    run: runSchema,
+    comparison: { oneOf: [comparisonSchema, { type: 'null' }], required: true },
+    trajectory: { oneOf: [trajectorySummarySchema, { type: 'null' }], required: true },
+    source: { oneOf: [{ type: 'string', enum: ['live', 'file'] }, { type: 'null' }], required: true },
+  },
+}
+
+const watcherRowSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    sessionId: { type: 'string', required: true },
+    attached: { type: 'boolean', required: true },
+    events: { type: 'integer', required: true },
+    steps: { type: 'integer', required: true },
+    paired: { type: 'integer', required: true },
+    toolErrors: { type: 'integer', required: true },
+    tools: { type: 'array', required: true, items: { type: 'string' } },
+  },
+}
+
+const evalWatchOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    action: { type: 'string', required: true, enum: ['attach', 'status', 'detach'] },
+    watchers: { type: 'array', required: true, items: watcherRowSchema },
+  },
+}
+
+const evalGateOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    verdict: { type: 'string', required: true, enum: ['PASS', 'WARN', 'FAIL'] },
+    reasons: { type: 'array', required: true, items: { type: 'string' } },
+    failed: { type: 'array', required: true, items: { type: 'string' } },
+    warned: { type: 'array', required: true, items: { type: 'string' } },
+    failRatio: { type: 'number', required: true },
+    evaluated: { type: 'integer', required: true },
+  },
+}
+
+const reportCaseSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    caseId: { type: 'string', required: true },
+    name: { type: 'string', required: true },
+    tags: { type: 'array', required: true, items: { type: 'string' } },
+    status: { type: 'string', required: true, enum: ['PASS', 'FAIL', 'NOT_RUN'] },
+    steps: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    tokens: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    latencyMs: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    reasons: { type: 'array', required: true, items: { type: 'string' } },
+    baseline: { oneOf: [baselineSchema, { type: 'null' }], required: true },
+    tokenRegression: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    source: { oneOf: [{ type: 'string', enum: ['live', 'file'] }, { type: 'null' }], required: true },
+    trajectory: { oneOf: [trajectorySummarySchema, { type: 'null' }], required: true },
+  },
+}
+
+const evalReportOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    total: { type: 'integer', required: true },
+    runCount: { type: 'integer', required: true },
+    passed: { type: 'integer', required: true },
+    failed: { type: 'integer', required: true },
+    notRun: { type: 'integer', required: true },
+    passRate: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    tokens: { type: 'number', required: true },
+    steps: { type: 'number', required: true },
+    source: { oneOf: [{ type: 'string', enum: ['live', 'file', 'mixed'] }, { type: 'null' }], required: true },
+    sources: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        live: { type: 'integer', required: true },
+        file: { type: 'integer', required: true },
+      },
+    },
+    cases: { type: 'array', required: true, items: reportCaseSchema },
+    trajectory: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        sessions: { type: 'integer', required: true },
+        turns: { type: 'number', required: true },
+        messages: { type: 'number', required: true },
+        steps: { type: 'number', required: true },
+        tokens: { type: 'number', required: true },
+        latencyMs: { type: 'number', required: true },
+        toolErrors: { type: 'number', required: true },
+        tools: { type: 'object', additionalProperties: true },
+      },
+    },
+  },
 }
 
 const WATCH_ACTIONS = new Set(['attach', 'status', 'detach'])
@@ -36,6 +194,7 @@ const WATCH_ACTIONS = new Set(['attach', 'status', 'detach'])
  * @param {EvalPluginConfig} [config] Plugin config from the bundle row.
  */
 export function apply(ctx, config = {}) {
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   const options = config ?? {}
   const store = createEvalStore()
   /** @type {Map<string, object>} Latest recorded-session summary per case. */
@@ -67,7 +226,13 @@ export function apply(ctx, config = {}) {
     }, 'dsh-os-eval: live watchers')
   }
 
-  ctx.tools.register(defineTool({
+  const disposers = []
+  const registerTool = (def) => {
+    const dispose = ctx.tools.register(def)
+    if (typeof dispose === 'function') disposers.push(dispose)
+  }
+
+  registerTool(defineTool({
     name: 'eval_run',
     description:
       'Run one eval case from a live session-query session, an exported session JSONL file, an '
@@ -131,7 +296,7 @@ export function apply(ctx, config = {}) {
         },
       },
     },
-    output,
+    output: { schema: evalRunOutputSchema, render: renderJson },
     async execute(args) {
       if (args.sessionFile !== undefined && args.liveSessionId !== undefined) {
         throw new EvalError(
@@ -186,7 +351,7 @@ export function apply(ctx, config = {}) {
     },
   }))
 
-  ctx.tools.register(defineTool({
+  registerTool(defineTool({
     name: 'eval_watch',
     description:
       'Attach to, inspect, or detach an explicit live watcher for one DSH session\'s session/event '
@@ -209,13 +374,14 @@ export function apply(ctx, config = {}) {
           + 'or stop every watcher.',
       },
     },
-    output,
+    output: { schema: evalWatchOutputSchema, render: renderJson },
+    isConcurrencySafe: (args) => args.action === 'status',
     async execute(args) {
       return runWatchAction(ctx, watchers, args)
     },
   }))
 
-  ctx.tools.register(defineTool({
+  registerTool(defineTool({
     name: 'eval_gate',
     description:
       'Evaluate stored eval runs against CI policy and return PASS, WARN, or FAIL with the affected '
@@ -235,13 +401,14 @@ export function apply(ctx, config = {}) {
         description: 'Only evaluate cases carrying every listed tag.',
       },
     },
-    output,
+    output: { schema: evalGateOutputSchema, render: renderJson },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return store.gate(args)
     },
   }))
 
-  ctx.tools.register(defineTool({
+  registerTool(defineTool({
     name: 'eval_report',
     description:
       'Summarise eval cases and their latest runs as counts, tokens, status, failure reasons, the '
@@ -254,12 +421,19 @@ export function apply(ctx, config = {}) {
         description: 'Only include cases carrying every listed tag.',
       },
     },
-    output,
+    output: { schema: evalReportOutputSchema, render: renderJson },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const report = store.report(args)
       return withTrajectorySummaries(report, trajectories, sources)
     },
   }))
+
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => () => {
+      for (const dispose of disposers.reverse()) dispose()
+    }, 'dsh-os-eval: tools')
+  }
 }
 
 /**

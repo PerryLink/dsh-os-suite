@@ -16,9 +16,17 @@ export function apply(ctx) {
         id: { type: 'string', required: true, description: 'Item id' },
       },
       output: {
-        schema: { type: 'object', additionalProperties: true },
+        schema: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            id: { type: 'string', required: true },
+            children: { type: 'array', items: { type: 'object', additionalProperties: true }, required: true },
+          },
+        },
         render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         return { id: args.id, children: childrenByParent([{ id: args.id }]).get('') ?? [] }
       },

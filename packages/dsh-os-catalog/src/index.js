@@ -13,9 +13,95 @@ function renderJson(_args, value) {
   return [{ type: 'text', text: JSON.stringify(value, null, 2) }]
 }
 
-const output = {
-  schema: { type: 'object', additionalProperties: true },
-  render: renderJson,
+const capabilitySchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    id: { type: 'string', required: true },
+    name: { type: 'string', required: true },
+    kind: { type: 'string', required: true, enum: KINDS },
+    intents: { type: 'array', required: true, items: { type: 'string' } },
+    inputs: { type: 'array', required: true, items: { type: 'string' } },
+    outputs: { type: 'array', required: true, items: { type: 'string' } },
+    permissions: { type: 'array', required: true, items: { type: 'string' } },
+    cost: { type: 'string', required: true, enum: COSTS },
+    health: { type: 'string', required: true, enum: HEALTHS },
+    meta: { type: 'json' },
+  },
+}
+
+const searchOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    items: {
+      type: 'array',
+      required: true,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          cap: capabilitySchema,
+          score: { type: 'number', required: true },
+          why: { type: 'array', required: true, items: { type: 'string' } },
+        },
+      },
+    },
+    total: { type: 'integer', required: true },
+    suggestions: {
+      type: 'array',
+      required: true,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          id: { type: 'string', required: true },
+          name: { type: 'string', required: true },
+          kind: { type: 'string', required: true, enum: KINDS },
+          intents: { type: 'array', required: true, items: { type: 'string' } },
+        },
+      },
+    },
+  },
+}
+
+const preflightIssueSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    code: { type: 'string', required: true },
+    message: { type: 'string', required: true },
+    permission: { type: 'string' },
+    cost: { type: 'string', enum: COSTS },
+    maxCost: { type: 'string', enum: COSTS },
+    health: { type: 'string', enum: HEALTHS },
+  },
+}
+
+const preflightOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    ok: { type: 'boolean', required: true },
+    blockers: { type: 'array', required: true, items: preflightIssueSchema },
+    warnings: { type: 'array', required: true, items: preflightIssueSchema },
+    id: { type: 'string', required: true },
+    name: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+    health: { oneOf: [{ type: 'string', enum: HEALTHS }, { type: 'null' }], required: true },
+    cost: { oneOf: [{ type: 'string', enum: COSTS }, { type: 'null' }], required: true },
+    requiredPermissions: { type: 'array', required: true, items: { type: 'string' } },
+    missingPermissions: { type: 'array', required: true, items: { type: 'string' } },
+    grantedPermissions: { type: 'array', required: true, items: { type: 'string' } },
+  },
+}
+
+const registerOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    registered: { type: 'boolean', required: true },
+    capability: capabilitySchema,
+  },
 }
 
 /**
@@ -28,6 +114,7 @@ const output = {
  * @param {{ capabilities?: object[] }} [config]
  */
 export function apply(ctx, config = {}) {
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   if (config === null || typeof config !== 'object' || Array.isArray(config)) {
     throw new TypeError('dsh-os-catalog: config must be an object')
   }
@@ -37,8 +124,13 @@ export function apply(ctx, config = {}) {
   }
 
   const catalog = createCatalog(seeds)
+  const disposers = []
+  const registerTool = (def) => {
+    const dispose = ctx.tools.register(def)
+    if (typeof dispose === 'function') disposers.push(dispose)
+  }
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'capability_search',
       description:
@@ -84,7 +176,8 @@ export function apply(ctx, config = {}) {
           description: 'Maximum hits to return, from 1 to 100 (default 20).',
         },
       },
-      output,
+      output: { schema: searchOutputSchema, render: renderJson },
+      isConcurrencySafe: () => true,
       async execute(args) {
         /** @type {import('./core.js').SearchOptions} */
         const options = {}
@@ -101,7 +194,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'capability_preflight',
       description:
@@ -128,7 +221,8 @@ export function apply(ctx, config = {}) {
           description: 'Optional cost budget; a dearer capability becomes a blocker.',
         },
       },
-      output,
+      output: { schema: preflightOutputSchema, render: renderJson },
+      isConcurrencySafe: () => true,
       async execute(args) {
         /** @type {{ grantedPermissions?: string[], maxCost?: import('./core.js').CapabilityCost }} */
         const options = {}
@@ -141,7 +235,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'capability_register',
       description:
@@ -202,7 +296,7 @@ export function apply(ctx, config = {}) {
             'secrets here.',
         },
       },
-      output,
+      output: { schema: registerOutputSchema, render: renderJson },
       async execute(args) {
         const capability = catalog.register({
           id: args.id,
@@ -220,4 +314,10 @@ export function apply(ctx, config = {}) {
       },
     }),
   )
+
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => () => {
+      for (const dispose of disposers.reverse()) dispose()
+    }, 'dsh-os-catalog: tools')
+  }
 }

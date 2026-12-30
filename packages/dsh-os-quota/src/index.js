@@ -25,11 +25,193 @@ function renderValue(value) {
   return [{ type: 'text', text: JSON.stringify(value, null, 2) }]
 }
 
-/** @type {{ schema: object, render: (args: object, value: unknown) => TextBlock[] }} */
-const output = {
-  schema: { type: 'object', additionalProperties: true },
-  render: (_args, value) => renderValue(value),
+const usageSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    tokens: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    jobs: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    diskMb: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+  },
 }
+
+const scopeStatusSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    scope: { type: 'string', required: true },
+    limits: usageSchema,
+    used: usageSchema,
+    remaining: usageSchema,
+    overBy: usageSchema,
+    utilization: usageSchema,
+    level: { type: 'string', required: true, enum: ['ok', 'soft', 'hard'] },
+    allowed: { type: 'boolean', required: true },
+    degrade: { type: 'boolean', required: true },
+    exceeded: { type: 'array', required: true, items: { type: 'string' } },
+    degraded: { type: 'array', required: true, items: { type: 'string' } },
+    softRatio: { type: 'number', required: true },
+    windowStartedAt: { type: 'number', required: true },
+    windowStartedAtIso: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+    windowAgeMs: { type: 'number', required: true },
+    changed: { type: 'array', items: { type: 'string' } },
+  },
+}
+
+const quotaStatusOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    scopes: { type: 'array', items: scopeStatusSchema },
+    scope: { type: 'string' },
+    limits: usageSchema,
+    used: usageSchema,
+    remaining: usageSchema,
+    overBy: usageSchema,
+    utilization: usageSchema,
+    level: { type: 'string', enum: ['ok', 'soft', 'hard'] },
+    allowed: { type: 'boolean' },
+    degrade: { type: 'boolean' },
+    exceeded: { type: 'array', items: { type: 'string' } },
+    degraded: { type: 'array', items: { type: 'string' } },
+    softRatio: { type: 'number' },
+    windowStartedAt: { type: 'number' },
+    windowStartedAtIso: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+    windowAgeMs: { type: 'number' },
+  },
+}
+
+const decisionOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    scope: { type: 'string', required: true },
+    allowed: { type: 'boolean', required: true },
+    level: { type: 'string', required: true, enum: ['ok', 'soft', 'hard'] },
+    reason: { type: 'string', required: true, enum: ['ok', 'soft-limit', 'hard-limit'] },
+    degrade: { type: 'boolean', required: true },
+    remaining: usageSchema,
+    overBy: usageSchema,
+    used: usageSchema,
+    projected: usageSchema,
+    request: usageSchema,
+    limits: usageSchema,
+    exceeded: { type: 'array', required: true, items: { type: 'string' } },
+    degraded: { type: 'array', required: true, items: { type: 'string' } },
+    softRatio: { type: 'number', required: true },
+    windowStartedAt: { type: 'number', required: true },
+    timestamp: { type: 'number', required: true },
+  },
+}
+
+const enforceStatusOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    enabled: { type: 'boolean', required: true },
+    enforce: { type: 'boolean', required: true },
+    attached: { type: 'boolean', required: true },
+    hooks: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        preExecute: { type: 'boolean', required: true },
+        result: { type: 'boolean', required: true },
+      },
+    },
+    policy: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        scope: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+        costOf: { type: 'boolean', required: true },
+        ignore: { type: 'array', required: true, items: { type: 'string' } },
+        quotaToolsIgnored: { type: 'boolean', required: true },
+        throwOnDeny: { type: 'boolean', required: true },
+        pressure: { type: 'boolean', required: true },
+        governor: { type: 'boolean', required: true },
+      },
+    },
+    counters: { type: 'object', additionalProperties: true },
+    last: { type: 'json' },
+    lastError: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+    scopes: { type: 'array', required: true, items: scopeStatusSchema },
+    scopeStatus: scopeStatusSchema,
+  },
+}
+
+const meterStatusOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    enabled: { type: 'boolean', required: true },
+    autoMeter: { type: 'boolean', required: true },
+    attached: { type: 'boolean', required: true },
+    eventTypes: { type: 'array', required: true, items: { type: 'string' } },
+    dedupeKey: { type: 'string', required: true },
+    scopeSource: { type: 'string', required: true },
+    counters: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        events: { type: 'integer', required: true },
+        assistantEvents: { type: 'integer', required: true },
+        consumed: { type: 'integer', required: true },
+        duplicates: { type: 'integer', required: true },
+        skipped: { type: 'integer', required: true },
+        errors: { type: 'integer', required: true },
+        tokens: { type: 'number', required: true },
+      },
+    },
+    sessions: { type: 'integer', required: true },
+    last: { type: 'json' },
+    lastError: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+    scopes: { type: 'array', required: true, items: scopeStatusSchema },
+    scopeStatus: scopeStatusSchema,
+  },
+}
+
+const pressureStatusOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    enabled: { type: 'boolean', required: true },
+    configured: { type: 'boolean', required: true },
+    attached: { type: 'boolean', required: true },
+    provider: { type: 'string', required: true },
+    available: { type: 'boolean', required: true },
+    jobService: { type: 'boolean', required: true },
+    maxPressure: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+    killJobs: { type: 'boolean', required: true },
+    counters: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        checks: { type: 'integer', required: true },
+        allowed: { type: 'integer', required: true },
+        denied: { type: 'integer', required: true },
+        unavailable: { type: 'integer', required: true },
+        errors: { type: 'integer', required: true },
+        killLists: { type: 'integer', required: true },
+        killRequests: { type: 'integer', required: true },
+        killed: { type: 'integer', required: true },
+        killSkipped: { type: 'integer', required: true },
+        killErrors: { type: 'integer', required: true },
+      },
+    },
+    last: { type: 'json' },
+    lastError: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+    pressureTokens: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+    killedJobs: { type: 'array', items: { type: 'string' } },
+    scopes: { type: 'array', required: true, items: scopeStatusSchema },
+    scopeStatus: scopeStatusSchema,
+  },
+}
+
+const renderOutput = (schema) => ({
+  schema,
+  render: (_args, value) => renderValue(value),
+})
 
 const scopeParam = {
   type: 'string',
@@ -179,6 +361,7 @@ function detachedPressureStats() {
  *   failed, killed and stopping jobs are never touched.
  */
 export function apply(ctx, config = {}) {
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   const options = isRecord(config) ? config : {}
   const governor = createGovernor({
     now: options.now,
@@ -228,7 +411,13 @@ export function apply(ctx, config = {}) {
     ? attachTokenMeter(ctx, { governor, scopeOf, now: options.now })
     : null
 
-  ctx.tools.register(
+  const disposers = []
+  const registerTool = (def) => {
+    const dispose = ctx.tools.register(def)
+    if (typeof dispose === 'function') disposers.push(dispose)
+  }
+
+  registerTool(
     defineTool({
       name: 'quota_status',
       description:
@@ -237,7 +426,7 @@ export function apply(ctx, config = {}) {
       parameters: {
         scope: { type: 'string', description: 'Scope id to inspect; omit to list every known scope.' },
       },
-      output,
+      output: renderOutput(quotaStatusOutputSchema),
       isConcurrencySafe: () => true,
       async execute(args) {
         if (args.scope === undefined || args.scope === '') return { scopes: governor.list() }
@@ -246,7 +435,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'quota_set',
       description:
@@ -256,7 +445,7 @@ export function apply(ctx, config = {}) {
         scope: scopeParam,
         ...optionalLimitParams,
       },
-      output,
+      output: renderOutput(scopeStatusSchema),
       async execute(args) {
         return governor.setLimits(args.scope, {
           tokens: args.tokens,
@@ -267,7 +456,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'quota_admit',
       description:
@@ -278,14 +467,15 @@ export function apply(ctx, config = {}) {
         scope: scopeParam,
         ...optionalAmountParams,
       },
-      output,
+      output: renderOutput(decisionOutputSchema),
+      isConcurrencySafe: () => true,
       async execute(args) {
         return governor.admit(args)
       },
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'quota_consume',
       description:
@@ -295,14 +485,14 @@ export function apply(ctx, config = {}) {
         scope: scopeParam,
         ...optionalAmountParams,
       },
-      output,
+      output: renderOutput(decisionOutputSchema),
       async execute(args) {
         return governor.consume(args)
       },
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'quota_enforce_status',
       description:
@@ -312,7 +502,7 @@ export function apply(ctx, config = {}) {
       parameters: {
         scope: { type: 'string', description: 'Optional scope id whose ledger to include as scopeStatus.' },
       },
-      output,
+      output: renderOutput(enforceStatusOutputSchema),
       isConcurrencySafe: () => true,
       async execute(args) {
         const snapshot = enforcer.status()
@@ -327,7 +517,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'quota_meter_status',
       description:
@@ -338,7 +528,7 @@ export function apply(ctx, config = {}) {
       parameters: {
         scope: { type: 'string', description: 'Optional scope id whose ledger to include as scopeStatus.' },
       },
-      output,
+      output: renderOutput(meterStatusOutputSchema),
       isConcurrencySafe: () => true,
       async execute(args) {
         const report = meter === null ? detachedMeterStats(scopeOf !== undefined) : meter.stats
@@ -355,7 +545,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'quota_pressure_status',
       description:
@@ -365,7 +555,7 @@ export function apply(ctx, config = {}) {
       parameters: {
         scope: { type: 'string', description: 'Optional scope id whose ledger to include as scopeStatus.' },
       },
-      output,
+      output: renderOutput(pressureStatusOutputSchema),
       isConcurrencySafe: () => true,
       async execute(args) {
         const report = pressure === null ? detachedPressureStats() : pressure.status()
@@ -384,6 +574,9 @@ export function apply(ctx, config = {}) {
 
   if (enforceEnabled || pressure !== null) enforcer.attach(ctx)
   if (typeof ctx.effect === 'function') {
+    ctx.effect(() => () => {
+      for (const dispose of disposers.reverse()) dispose()
+    }, 'dsh-os-quota: tools')
     ctx.effect(() => () => {
       enforcer.detach?.()
       meter?.detach?.()

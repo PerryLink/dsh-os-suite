@@ -24,6 +24,10 @@ const KNOWN_EVENT_TYPES = new Set([
   'step/end',
   'tool/call',
   'tool/result',
+  'tool/ptc-dispatch-start',
+  'tool/ptc-dispatch',
+  'tool/code-dispatch-start',
+  'tool/code-dispatch',
   'assistant/message',
   'assistant/attempt',
 ])
@@ -104,8 +108,10 @@ export function parseSessionJsonl(text) {
     if (type === 'turn/start' || type === 'turn/end') turnBoundaries += 1
     if (type === null) continue
 
-    if (type === 'tool/call') {
-      const callId = readCallId(data)
+    if (type === 'tool/call' || type === 'tool/ptc-dispatch-start' || type === 'tool/code-dispatch-start') {
+      const callId = (type !== 'tool/call' && typeof data.subCallId === 'string' && data.subCallId !== '')
+        ? data.subCallId
+        : readCallId(data)
       const call = {
         callId,
         tool: readToolName(data),
@@ -126,16 +132,36 @@ export function parseSessionJsonl(text) {
       continue
     }
 
-    if (type === 'tool/result') {
+    if (type === 'tool/result' || type === 'tool/ptc-dispatch' || type === 'tool/code-dispatch') {
       const result = {
         result: readToolResultValue(data),
         isError: readResultError(data),
         time: readTime(record.time ?? data.time),
       }
-      const callId = readCallId(data)
+      const callId = (type !== 'tool/result' && typeof data.subCallId === 'string' && data.subCallId !== '')
+        ? data.subCallId
+        : readCallId(data)
       if (callId === null) continue
-      if (callsById.has(callId)) applyResult(callsById.get(callId), result)
-      else pendingResults.set(callId, result)
+      if (callsById.has(callId)) {
+        applyResult(callsById.get(callId), result)
+      } else if (type !== 'tool/result') {
+        const call = {
+          callId,
+          tool: readToolName(data),
+          args: readArguments(data),
+          turn,
+          step: readInteger(data.step ?? record.step),
+          result: null,
+          hasResult: false,
+          isError: null,
+          time: readTime(record.time ?? data.time),
+        }
+        applyResult(call, result)
+        toolCalls.push(call)
+        callsById.set(callId, call)
+      } else {
+        pendingResults.set(callId, result)
+      }
       continue
     }
 

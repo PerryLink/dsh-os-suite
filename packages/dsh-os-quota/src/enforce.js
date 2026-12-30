@@ -697,21 +697,24 @@ export function createEnforcer(options = {}, config = undefined) {
 
   /** @param {...unknown} args */
   function onToolResult(...args) {
-    if (!attached) return
+    if (!attached || attachedCtx?.fiber?.isDisposed || attachedCtx?.fiber?.signal?.aborted) return
     const { exec, result } = normalizeResultArgs(args)
     if (exec === null && result === null) return
     consumeResult(exec, result)
   }
 
   /**
-   * Durable session events are the correct place to observe `tool/result` in
-   * DSH; the payload may carry `meta.usage`.
+   * Durable session events are the correct place to observe `tool/result`
+   * (and PTC `tool/ptc-dispatch` / legacy `tool/code-dispatch`) in DSH;
+   * the payload may carry `meta.usage`.
    * @param {unknown} _session
    * @param {object} event
    * @returns {void}
    */
   function onSessionEvent(_session, event) {
-    if (!attached || !isObject(event) || event.type !== 'tool/result') return
+    if (!attached || attachedCtx?.fiber?.isDisposed || attachedCtx?.fiber?.signal?.aborted) return
+    if (!isObject(event)) return
+    if (event.type !== 'tool/result' && event.type !== 'tool/ptc-dispatch' && event.type !== 'tool/code-dispatch') return
     consumeResult(event, event)
   }
 
