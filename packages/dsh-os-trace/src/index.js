@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import {
   DEFAULT_WHY_DEPTH,
   MAX_WHY_DEPTH,
@@ -304,6 +305,7 @@ function loadJsonl(store, dataFile) {
  * @param {TracePluginConfig} [config]
  */
 export function apply(ctx, config = {}) {
+  if (!isFiberLive(ctx)) return
   if (config === undefined || config === null) config = {}
   if (typeof config !== 'object' || Array.isArray(config)) {
     throw new TraceError('INVALID_OPTIONS', 'dsh-os-trace config must be an object')
@@ -350,11 +352,17 @@ export function apply(ctx, config = {}) {
     loadJsonl(store, config.dataFile)
   }
 
-  ctx.tools.register(
+  const disposers = []
+  const registerTool = (def) => {
+    const dispose = ctx.tools.register(def)
+    if (typeof dispose === 'function') disposers.push(dispose)
+  }
+
+  registerTool(
     defineTool({
       name: 'trace_query',
       description:
-        'Query spans already ingested into this plugin\'s in-memory trace store. Filters by id, session, parent, agent path, kind, status, name and start-time range; results are sorted by start time. Read-only; it does not fetch or invent data.',
+        'Query spans already ingested into this plugin\'s in-memory trace store. Filters by id, session, parent, agent path, kind, status, name and start-time range; results are sorted by start time.',
       parameters: {
         id: { type: 'string', description: 'Exact span id' },
         sessionId: { type: 'string', description: 'Exact DSH session id' },
@@ -376,6 +384,7 @@ export function apply(ctx, config = {}) {
         schema: queryOutputSchema,
         render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         const filter = {}
         for (const [key, value] of Object.entries(args)) {
@@ -387,11 +396,11 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'trace_why',
       description:
-        'Explain the causal chain around one span: walk parentId ancestors and descendants up to depth hops. Returns spans, parent-to-child edges, unresolved parent ids in missing, and whether the depth limit truncated a longer chain. Read-only and bounded.',
+        'Explain the causal chain around one span: walk parentId ancestors and descendants up to depth hops. Returns spans, parent-to-child edges, unresolved parent ids in missing, and whether the depth…',
       parameters: {
         eventId: { type: 'string', required: true, description: 'Span id to explain' },
         depth: {
@@ -403,17 +412,18 @@ export function apply(ctx, config = {}) {
         schema: whyOutputSchema,
         render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         return store.why(args.eventId, args.depth ?? DEFAULT_WHY_DEPTH)
       },
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'trace_export',
       description:
-        'Export the in-memory trace store as a SHA-256 hash-chain evidence bundle. An unredacted export preserves the store hashes; a redacted export recursively replaces matching object keys with "[redacted]" and re-seals the chain, so its hashes attest the redacted bundle rather than the original bytes. With sign: true, appends an HMAC-SHA256 signature over the canonical bundle (secret from config.secret or TESTATUM_KEY; the secret is never printed).',
+        'Export the in-memory trace store as a SHA-256 hash-chain evidence bundle. An unredacted export preserves the store hashes; a redacted export recursively replaces matching object keys with…',
       parameters: {
         redact: {
           type: 'array',
@@ -429,6 +439,7 @@ export function apply(ctx, config = {}) {
         schema: bundleOutputSchema,
         render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         const bundle = store.exportBundle(
           args.redact === undefined ? {} : { redact: args.redact },
@@ -452,11 +463,11 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'trace_verify',
       description:
-        'Verify a dsh-os-trace evidence bundle\'s SHA-256 hash chain and root hash. Accepts the bundle object or its JSON text. Detects edits, reordering or partial truncation that break the chain/root hash and returns firstBad for the first failure. It cannot detect a full re-hash by an attacker and does not authenticate against an external anchor.',
+        'Verify a dsh-os-trace evidence bundle\'s SHA-256 hash chain and root hash. Accepts the bundle object or its JSON text. Detects edits, reordering or partial truncation that break the chain/root…',
       parameters: {
         bundle: {
           oneOf: [
@@ -471,6 +482,7 @@ export function apply(ctx, config = {}) {
         schema: verifyOutputSchema,
         render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         let bundle = args.bundle
         if (typeof bundle === 'string') {
@@ -495,21 +507,28 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'trace_live_status',
       description:
-        'Report the live DSH event collector attached to this plugin: whether hooks are installed, how many events were observed/mapped/ignored, how many spans are running versus finalized, and the last contained error. Counts only; it does not return spans or secrets.',
+        'Report the live DSH event collector attached to this plugin: whether hooks are installed, how many events were observed/mapped/ignored, how many spans are running versus finalized, and the last…',
       parameters: {},
       output: {
         schema: liveStatusOutputSchema,
         render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
       },
+      isConcurrencySafe: () => true,
       async execute() {
         return ingest.status()
       },
     }),
   )
+
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => () => {
+      for (const dispose of disposers.reverse()) dispose()
+    }, 'dsh-os-trace: tools')
+  }
 
   if (config.ingest !== false) {
     ingest.attach(ctx)

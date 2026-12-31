@@ -1,4 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import { createRegistry, DEFAULT_TTL_MS, RegistryError } from './core.js'
 
 export const name = 'dsh-os-registry'
@@ -91,13 +92,19 @@ function failure(error) {
  * @param {import('@deepseek-ai/cordis').Context} ctx
  */
 export function apply(ctx) {
+  if (!isFiberLive(ctx)) return
   const registry = createRegistry()
+  const disposers = []
+  const registerTool = (def) => {
+    const dispose = ctx.tools.register(def)
+    if (typeof dispose === 'function') disposers.push(dispose)
+  }
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'service_register',
       description:
-        'Reserve a local port and register a dev-server lease before starting it. Omit port to get the lowest free port from the local pool. The returned port is safe to use until release or TTL expiry; this tool does not start the process.',
+        'Reserve a local port and register a dev-server lease before starting it. Omit port to get the lowest free port from the local pool. The returned port is safe to use until release or TTL expiry…',
       parameters: {
         name: {
           type: 'string',
@@ -144,7 +151,7 @@ export function apply(ctx) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'service_list',
       description:
@@ -159,6 +166,7 @@ export function apply(ctx) {
         schema: listOutputSchema,
         render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         try {
           return { ok: true, services: registry.list({ owner: args.owner }) }
@@ -169,7 +177,7 @@ export function apply(ctx) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'service_stop',
       description:
@@ -194,4 +202,10 @@ export function apply(ctx) {
       },
     }),
   )
+
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => () => {
+      for (const dispose of disposers.reverse()) dispose()
+    }, 'dsh-os-registry: tools')
+  }
 }

@@ -11,7 +11,7 @@
 
 *谁在跑、消耗了什么、为什么发生、崩了怎么续、谁能做 X、一次改动有没有让事情变糟 —— 六个 `defineTool` 包共 26 个工具，核心逻辑离线可测，另有 5 项宿主服务集成测试，当前版本 `0.2.7`。*
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-29）。
+最近一次核验：DeepSeek Harness `dsh-v0.4.1-alpha.1`（2026-12-29，6 包 26 工具已对齐 PTC 默认模式 `output.schema` / 只读 `isConcurrencySafe` 与 Node `^24.22.3 || >=26.13.1`）。
 
 [English](README-en.md) · **简体中文** · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

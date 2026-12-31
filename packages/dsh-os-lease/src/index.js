@@ -1,4 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 import { createLeaseManager, LeaseError } from './core.js'
 import {
   APPLY_ERROR_CODES,
@@ -12,10 +13,171 @@ import { LockError, assertLockProvider } from './lock.js'
 export const name = 'dsh-os-lease'
 export const inject = ['tools']
 
-/** @type {{ type: 'object', additionalProperties: true }} */
-const OUTPUT_SCHEMA = {
+const leaseSchema = {
   type: 'object',
-  additionalProperties: true,
+  additionalProperties: false,
+  properties: {
+    id: { type: 'string', required: true },
+    workspace: { type: 'string', required: true },
+    paths: { type: 'array', required: true, items: { type: 'string' } },
+    owner: { type: 'string', required: true },
+    ttlMs: { type: 'number', required: true },
+    expiresAt: { type: 'number', required: true },
+    status: { type: 'string', required: true, enum: ['active', 'expired', 'released'] },
+    createdAt: { type: 'number', required: true },
+  },
+}
+
+const conflictSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    leaseId: { type: 'string', required: true },
+    owner: { type: 'string', required: true },
+    path: { type: 'string', required: true },
+    leasePath: { type: 'string', required: true },
+    reason: { type: 'string', required: true, enum: ['exact', 'prefix'] },
+  },
+}
+
+const leaseOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    action: { type: 'string', required: true, enum: ['acquire', 'renew', 'release', 'check'] },
+    lease: leaseSchema,
+    workspace: { type: 'string' },
+    paths: { type: 'array', items: { type: 'string' } },
+    conflict: { type: 'boolean' },
+    conflicts: { type: 'array', items: conflictSchema },
+    checkedAt: { type: 'number' },
+  },
+}
+
+const patchsetSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    id: { type: 'string', required: true },
+    leaseId: { type: 'string', required: true },
+    status: { type: 'string', required: true, enum: ['prepared', 'committed', 'rolledBack'] },
+    files: {
+      type: 'array',
+      required: true,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          path: { type: 'string', required: true },
+          before: { type: 'string' },
+          after: { type: 'string', required: true },
+        },
+      },
+    },
+    createdAt: { type: 'number', required: true },
+    committedAt: { type: 'number' },
+    rolledBackAt: { type: 'number' },
+  },
+}
+
+const applyOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    action: { type: 'string', required: true, enum: ['prepare', 'commit'] },
+    patchset: patchsetSchema,
+    patchsetId: { type: 'string' },
+    status: { type: 'string', enum: ['committed'] },
+    writes: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          path: { type: 'string', required: true },
+          after: { type: 'string', required: true },
+        },
+      },
+    },
+    applied: { type: 'boolean' },
+    journal: { type: 'json' },
+  },
+}
+
+const rollbackOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    patchsetId: { type: 'string', required: true },
+    status: { type: 'string', required: true, enum: ['rolledBack'] },
+    restores: {
+      type: 'array',
+      required: true,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          path: { type: 'string', required: true },
+          before: { type: 'string' },
+        },
+      },
+    },
+    appliedRollback: { type: 'boolean' },
+    journalPath: { type: 'string' },
+    rollback: { type: 'json' },
+  },
+}
+
+const statusOutputSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    now: { type: 'number', required: true },
+    defaultTtlMs: { type: 'number', required: true },
+    leases: { type: 'array', required: true, items: leaseSchema },
+    patchsets: {
+      type: 'array',
+      required: true,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          id: { type: 'string', required: true },
+          leaseId: { type: 'string', required: true },
+          status: { type: 'string', required: true, enum: ['prepared', 'committed', 'rolledBack'] },
+          paths: { type: 'array', required: true, items: { type: 'string' } },
+          fileCount: { type: 'integer', required: true },
+          createdAt: { type: 'number', required: true },
+          committedAt: { type: 'number' },
+          rolledBackAt: { type: 'number' },
+        },
+      },
+    },
+    counts: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        leases: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            active: { type: 'integer', required: true },
+            expired: { type: 'integer', required: true },
+            released: { type: 'integer', required: true },
+          },
+        },
+        patchsets: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            prepared: { type: 'integer', required: true },
+            committed: { type: 'integer', required: true },
+            rolledBack: { type: 'integer', required: true },
+          },
+        },
+      },
+    },
+  },
 }
 
 /**
@@ -82,6 +244,7 @@ function renderJson(value) {
  * @param {{ apply?: boolean, root?: string, verifyBefore?: boolean, lockProvider?: object, lockTtlMs?: number, lockOwner?: string }} [config]
  */
 export function apply(ctx, config = {}) {
+  if (!isFiberLive(ctx)) return
   if (config === null || typeof config !== 'object' || Array.isArray(config)) {
     throw new TypeError('dsh-os-lease: config must be an object')
   }
@@ -136,8 +299,13 @@ export function apply(ctx, config = {}) {
   }
 
   const manager = createLeaseManager()
+  const disposers = []
+  const registerTool = (def) => {
+    const dispose = ctx.tools.register(def)
+    if (typeof dispose === 'function') disposers.push(dispose)
+  }
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'workspace_lease',
       description:
@@ -174,9 +342,10 @@ export function apply(ctx, config = {}) {
         },
       },
       output: {
-        schema: { ...OUTPUT_SCHEMA },
+        schema: leaseOutputSchema,
         render: (_args, value) => renderJson(value),
       },
+      isConcurrencySafe: (args) => args.action === 'check',
       async execute(args) {
         return runCore(() => {
           switch (args.action) {
@@ -216,7 +385,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'workspace_apply',
       description:
@@ -267,7 +436,7 @@ export function apply(ctx, config = {}) {
         },
       },
       output: {
-        schema: { ...OUTPUT_SCHEMA },
+        schema: applyOutputSchema,
         render: (_args, value) => renderJson(value),
       },
       async execute(args) {
@@ -336,7 +505,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'workspace_rollback',
       description:
@@ -353,7 +522,7 @@ export function apply(ctx, config = {}) {
         },
       },
       output: {
-        schema: { ...OUTPUT_SCHEMA },
+        schema: rollbackOutputSchema,
         render: (_args, value) => renderJson(value),
       },
       async execute(args) {
@@ -416,7 +585,7 @@ export function apply(ctx, config = {}) {
     }),
   )
 
-  ctx.tools.register(
+  registerTool(
     defineTool({
       name: 'workspace_status',
       description:
@@ -424,12 +593,19 @@ export function apply(ctx, config = {}) {
         'Stale leases are marked expired before the snapshot is returned.',
       parameters: {},
       output: {
-        schema: { ...OUTPUT_SCHEMA },
+        schema: statusOutputSchema,
         render: (_args, value) => renderJson(value),
       },
+      isConcurrencySafe: () => true,
       async execute() {
         return runCore(() => manager.status())
       },
     }),
   )
+
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => () => {
+      for (const dispose of disposers.reverse()) dispose()
+    }, 'dsh-os-lease: tools')
+  }
 }
