@@ -9,9 +9,9 @@
 
 **DSH（DeepSeek Harness）缺少的那一層，由六個治理外掛補上：因果稽核、工作區租約、建議性配額、評測門禁、能力目錄與服務登記。**
 
-*誰在執行、消耗了什麼、為何發生、當機後如何續作、誰能做 X、一次改動是否讓情況變差 —— 六個 `defineTool` 套件共 26 個工具，核心邏輯離線可測，另有 5 項宿主服務整合測試，倉庫當前版本 `0.2.7`。*
+*誰在執行、消耗了什麼、為何發生、當機後如何續作、誰能做 X、一次改動是否讓情況變差 —— 六個 `defineTool` 套件共 26 個工具，核心邏輯離線可測，另有 5 項宿主服務整合測試，倉庫當前版本 `0.2.8`。*
 
-最近一次核驗：DeepSeek Harness `dsh-v0.4.1-alpha.1`（2026-12-29，6 套件 26 工具已對齊 PTC 預設模式 `output.schema` / 唯讀 `isConcurrencySafe` 與 Node `^24.22.3 || >=26.13.1`）。
+最近一次核驗：DeepSeek Harness `dsh-v0.4.1-alpha.1`（2027-01-02，6 套件 26 工具已對齊 PTC 預設模式 `output.schema` / 唯讀 `isConcurrencySafe` 與 Node `^24.22.3 || >=26.13.1`）。
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
@@ -20,7 +20,7 @@
 </div>
 
 > **社群專案。與 DeepSeek 無隸屬關係，也未獲其贊助或背書。**
-> Apache-2.0，無 SLA、無擔保。早期 MVP；npm 最新已發布版本為 `0.2.6`（2026-12-19），倉庫當前版本為 `0.2.7`（待發布）。
+> Apache-2.0，無 SLA、無擔保。早期 MVP；npm 最新已發布版本為 `0.2.7`（2026-12-29），倉庫當前版本為 `0.2.8`（待發布）。
 
 DSH 已具備 Agent OS 的器官 —— session、工具、agent 迴圈、沙箱、審批、job、team、worktree、MCP。它缺少的是**神經系統**：誰在執行、消耗了什麼、為何發生、當機後如何續作、誰能做 X、一次改動是否讓情況變差。這六個套件專注補上這一層。
 
@@ -42,18 +42,18 @@ DSH 已具備 Agent OS 的器官 —— session、工具、agent 迴圈、沙箱
 
 *架構：六個套件 → 26 個工具 → 統一唯讀視圖；所有語系共用同一張結構圖。*
 
-## 狀態（2026-12-29）
+## 狀態（2027-01-02）
 
 - **288/288 項測試通過**（`npm test`；六個套件）。
 - **分支保護**：`main` 要求 PR、CI/CodeQL 檢查通過、分支為最新；禁止強推與刪除。
 - **發布來源證明**：已發布的 GitHub release 附帶 `.intoto.jsonl` 資產，由 npm attestation 生成。
-- **發布鑑權**：npm Trusted Publishing（OIDC），`v0.2.6` 已驗證；詳見 [`docs/trusted-publishing.md`](docs/trusted-publishing.md)。
+- **發布鑑權**：npm Trusted Publishing（OIDC），`v0.2.7` 已驗證；詳見 [`docs/trusted-publishing.md`](docs/trusted-publishing.md)。
 - **宿主服務整合**：5 項測試掛載真實 DSH `0.3.0-rc.4` 服務套件，執行 `npm run test:integration`。
 - **覆蓋率門禁**：行 85% / 函式 80% / 分支 70%（`npm run test:coverage`）。
 - **26 個工具**透過 `defineTool` 註冊；六個入口均可於 fake Cordis context 下 import 並 `apply()`。
 - **命名已核驗**：見 [NAME-CHECK.md](NAME-CHECK.md)。
 - **發布前稽核**：[AUDIT.md](AUDIT.md)（歷史記錄，三項發現已於 `0.2.x` 修復）。
-- **版本狀態**：npm 最新已發布版本為 `0.2.6`（2026-12-19）；倉庫當前版本 `0.2.7` 已完成相容準備、尚未發布。
+- **版本狀態**：npm 最新已發布版本為 `0.2.7`（2026-12-29）；倉庫當前版本 `0.2.8` 已完成相容準備、尚未發布。
 
 ## 安裝
 

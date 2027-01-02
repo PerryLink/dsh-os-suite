@@ -13,4 +13,4 @@ A local service and port registry for dev servers started by DeepSeek Harness (D
 ## Boundaries
 
 - Pure in-memory registry with TTL reclamation; does not spawn or terminate OS processes or proxy network traffic.
-- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.6`; current repository version is `0.2.7` (pending npm publish).
+- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.7`; current repository version is `0.2.8` (pending npm publish).

@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > 커뮤니티 프로젝트(DeepSeek과 무관). Apache-2.0, SLA 없음.
-> 저장소 현재 버전 `0.2.7`(미배포), npm 최신 배포 버전 `0.2.6`.
+> 저장소 현재 버전 `0.2.8`(미배포), npm 최신 배포 버전 `0.2.7`.
 
 DSH 에이전트용 token·잡·디스크 예산 거버넌스 플러그인: 허용 판정, 선택적 실행 전 차단, 자동 세션 계량, 컨텍스트 압력 게이트를 제공합니다.
 
@@ -13,13 +13,13 @@ DSH 에이전트용 token·잡·디스크 예산 거버넌스 플러그인: 허�
 
 ## 설치
 
-npm 배포판(최신 `0.2.6`) 설치:
+npm 배포판(최신 `0.2.7`) 설치:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-quota
 ```
 
-저장소 로컬 설치(`0.2.7`, 미배포):
+저장소 로컬 설치(`0.2.8`, 미배포):
 
 ```sh
 npm install

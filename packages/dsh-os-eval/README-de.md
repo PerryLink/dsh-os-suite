@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > Regressions-Eval-Gates für DSH-Agenten: Falldefinitionen, Baseline-Vergleich und CI-Urteile.
-> Aktuelle Repository-Version `0.2.7` (noch unveröffentlicht); neueste npm-Version `0.2.6` · Apache-2.0 · Unabhängiges Community-Projekt, nicht mit DeepSeek verbunden.
+> Aktuelle Repository-Version `0.2.8` (noch unveröffentlicht); neueste npm-Version `0.2.7` · Apache-2.0 · Unabhängiges Community-Projekt, nicht mit DeepSeek verbunden.
 
 ## Warum
 
@@ -11,13 +11,13 @@
 
 ## Installation
 
-Veröffentlichte npm-Version (`0.2.6`) installieren:
+Veröffentlichte npm-Version (`0.2.7`) installieren:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-eval
 ```
 
-Oder lokal aus diesem Repository (`0.2.7`, noch unveröffentlicht):
+Oder lokal aus diesem Repository (`0.2.8`, noch unveröffentlicht):
 
 ```sh
 npm install
@@ -51,7 +51,7 @@ Alle Prüfungen in `expect` (`contains`, `equals`, `maxSteps`, `maxTokens`) müs
 
 Keine Modell-, Netzwerk- oder Shell-Aufrufe; `eval_report` enthält nur Zusammenfassungen und der Zustand bleibt im Speicher.
 
-## Einschränkungen (0.2.7)
+## Einschränkungen (0.2.8)
 
 Kein `.jsonl.zstd`, kein Verzeichnis-Scan, nur synchrone Runner; pro Fall wird nur der letzte Lauf gespeichert.
 

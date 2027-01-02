@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Community project. Not affiliated with, sponsored by, or endorsed by DeepSeek.**
-> Apache-2.0. No SLA, no warranty. Early MVP; latest published npm version is `0.2.6`, current repository version is `0.2.7` (pending npm publish).
+> Apache-2.0. No SLA, no warranty. Early MVP; latest published npm version is `0.2.7`, current repository version is `0.2.8` (pending npm publish).
 
 **Workspace lease intents, pluggable locks, and multi-file transaction plans for parallel DSH agents.**
 
@@ -15,13 +15,13 @@
 
 ## Install
 
-Install the published release (`0.2.6`) from npm:
+Install the published release (`0.2.7`) from npm:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-lease
 ```
 
-Or install from this repository checkout (current repo version `0.2.7`, pending npm publish):
+Or install from this repository checkout (current repo version `0.2.8`, pending npm publish):
 
 ```sh
 npm install

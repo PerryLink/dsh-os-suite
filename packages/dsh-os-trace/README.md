@@ -8,7 +8,7 @@
 >
 > Causal audit and tamper-evident evidence bundles for DSH agent runs.
 
-**状态：仓库当前版本 `0.2.7`（尚未发布至 npm）；npm 最新已发布版本为 `0.2.6`（已包含实时事件采集、HMAC 签名、OTLP/JSON 导入导出与 W3C `traceparent` 字符串互操作）。** 社区项目，非 DeepSeek 官方项目，Apache-2.0，无 SLA。
+**状态：仓库当前版本 `0.2.8`（尚未发布至 npm）；npm 最新已发布版本为 `0.2.7`（已包含实时事件采集、HMAC 签名、OTLP/JSON 导入导出与 W3C `traceparent` 字符串互操作）。** 社区项目，非 DeepSeek 官方项目，Apache-2.0，无 SLA。
 
 ## 为什么
 
@@ -25,14 +25,14 @@ DSH 的 session 日志能回答「发生过什么」，但很难直接回答下�
 
 要求 Node.js `^24.22.3 || >=26.13.1`、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。纯 ESM JavaScript + JSDoc，无构建步骤。
 
-从 npm 安装已发布版本（最新 `0.2.6`）：
+从 npm 安装已发布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-trace
 dsh --profile <name>
 ```
 
-从本仓库本地安装（仓库当前版本 `0.2.7`，尚未发布至 npm）：
+从本仓库本地安装（仓库当前版本 `0.2.8`，尚未发布至 npm）：
 
 ```sh
 npm install

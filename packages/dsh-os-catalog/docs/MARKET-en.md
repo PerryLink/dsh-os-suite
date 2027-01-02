@@ -13,4 +13,4 @@ An intent-based local capability catalog for DeepSeek Harness (DSH) agents cover
 ## Boundaries
 
 - Pure in-memory offline index; does not execute tools, access the network, or persist to disk.
-- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.6`; current repository version is `0.2.7` (pending npm publish).
+- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.7`; current repository version is `0.2.8` (pending npm publish).

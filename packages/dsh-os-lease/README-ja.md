@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **コミュニティプロジェクト。DeepSeek との提携・後援・公式承認はありません。** Apache-2.0、SLA なし・無保証。
-> npm 最新公開版：`0.2.6`、リポジトリ現在版：`0.2.7`（未公開）。
+> npm 最新公開版：`0.2.7`、リポジトリ現在版：`0.2.8`（未公開）。
 
 並列 DSH エージェント向けのワークスペースパスリース、差し替え可能ロック、複数ファイル変更計画プラグインです。既定は dry-run、`apply: true` と `root` 指定時のみ原子的書き込みとジャーナルロールバックを行います。
 
@@ -13,13 +13,13 @@
 
 ## インストール
 
-npm 公開版（最新 `0.2.6`）をインストール：
+npm 公開版（最新 `0.2.7`）をインストール：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-lease
 ```
 
-リポジトリ版（`0.2.7`、未公開）をローカルからインストール：
+リポジトリ版（`0.2.8`、未公開）をローカルからインストール：
 
 ```sh
 npm install

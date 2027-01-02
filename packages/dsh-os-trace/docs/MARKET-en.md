@@ -13,4 +13,4 @@ Causal audit graphs, SHA-256 tamper-evident evidence bundles, field redaction, H
 ## Boundaries
 
 - In-memory store; plugin tools never write files or connect to the network or OTel collectors; HMAC is a shared-secret MAC, not a transparency log.
-- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.6`; current repository version is `0.2.7` (pending npm publish).
+- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.7`; current repository version is `0.2.8` (pending npm publish).

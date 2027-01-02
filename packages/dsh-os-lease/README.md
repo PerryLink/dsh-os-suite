@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **社区项目。与 DeepSeek 无隶属、赞助或背书关系。**
-> Apache-2.0，无 SLA、无担保。早期 MVP；npm 最新已发布版本为 `0.2.6`，仓库当前版本为 `0.2.7`（尚未发布至 npm）。
+> Apache-2.0，无 SLA、无担保。早期 MVP；npm 最新已发布版本为 `0.2.7`，仓库当前版本为 `0.2.8`（尚未发布至 npm）。
 
 **面向并行 DSH Agent 的工作区路径租约、可插拔文件锁与多文件事务规划。**
 
@@ -21,13 +21,13 @@
 
 ## 安装
 
-从 npm 安装已发布版本（最新 `0.2.6`）：
+从 npm 安装已发布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-lease
 ```
 
-或从本仓库检出目录安装（仓库当前版本 `0.2.7`，尚未发布至 npm）：
+或从本仓库检出目录安装（仓库当前版本 `0.2.8`，尚未发布至 npm）：
 
 ```sh
 npm install

@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Proyecto comunitario. Sin afiliación, patrocinio ni respaldo de DeepSeek.** Apache-2.0. Sin SLA ni garantía.
-> Última versión publicada en npm: `0.2.6`. Versión actual del repositorio: `0.2.7` (pendiente de publicación).
+> Última versión publicada en npm: `0.2.7`. Versión actual del repositorio: `0.2.8` (pendiente de publicación).
 
 `dsh-os-catalog` es un plugin de DSH que ofrece un catálogo local de capacidades orientado por intención para herramientas, plugins, MCP, skills y comandos.
 
@@ -13,13 +13,13 @@ Cuando un perfil carga decenas de plugins, el cuello de botella es saber qué ca
 
 ## Instalación
 
-Instalar la versión publicada en npm (`0.2.6`):
+Instalar la versión publicada en npm (`0.2.7`):
 
 ```sh
 dsh plugin --profile <name> add dsh-os-catalog
 ```
 
-O instalar desde este repositorio (versión actual `0.2.7`, pendiente de publicación):
+O instalar desde este repositorio (versión actual `0.2.8`, pendiente de publicación):
 
 ```sh
 npm install

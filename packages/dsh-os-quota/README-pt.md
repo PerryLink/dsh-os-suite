@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > Projeto comunitário sem afiliação com a DeepSeek. Apache-2.0, sem SLA.
-> Versão atual do repositório `0.2.7` (pendente de publicação); última versão no npm `0.2.6`.
+> Versão atual do repositório `0.2.8` (pendente de publicação); última versão no npm `0.2.7`.
 
 Orçamentos de tokens, jobs e disco por escopo para agentes DSH com decisões de admissão, bloqueio opcional pré-execução, medição automática e portão de pressão de contexto.
 
@@ -13,13 +13,13 @@ Fornece um razão por escopo com decisões `ok`/`soft`/`hard`. É consultivo por
 
 ## Instalação
 
-Instalar a versão publicada no npm (`0.2.6`):
+Instalar a versão publicada no npm (`0.2.7`):
 
 ```sh
 dsh plugin --profile <name> add dsh-os-quota
 ```
 
-Ou instalar localmente deste repositório (`0.2.7`, pendente de publicação):
+Ou instalar localmente deste repositório (`0.2.8`, pendente de publicação):
 
 ```sh
 npm install

@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > DSH 에이전트를 위한 회귀 평가 게이트: 케이스 정의, 베이스라인 비교 및 CI 판정.
-> 저장소 현재 버전 `0.2.7`(미배포), npm 최신 배포 버전 `0.2.6` · Apache-2.0 · DeepSeek과 무관한 커뮤니티 프로젝트.
+> 저장소 현재 버전 `0.2.8`(미배포), npm 최신 배포 버전 `0.2.7` · Apache-2.0 · DeepSeek과 무관한 커뮤니티 프로젝트.
 
 ## 왜 필요한가
 
@@ -11,13 +11,13 @@
 
 ## 설치
 
-npm 배포판(최신 `0.2.6`) 설치:
+npm 배포판(최신 `0.2.7`) 설치:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-eval
 ```
 
-저장소 로컬 설치(`0.2.7`, 미배포):
+저장소 로컬 설치(`0.2.8`, 미배포):
 
 ```sh
 npm install
@@ -51,7 +51,7 @@ dsh plugin --profile <name> add ./packages/dsh-os-eval
 
 모델 호출·네트워크·셸 실행이 없으며 리포트는 요약만 포함하고 모든 상태는 메모리에만 유지됩니다.
 
-## 제한 사항 (0.2.7)
+## 제한 사항 (0.2.8)
 
 `.jsonl.zstd`, 디렉터리 탐색, 비동기 러너를 지원하지 않으며 케이스당 최신 1회 실행만 유지합니다.
 

@@ -6,7 +6,7 @@
 
 > 社区项目。**与 DeepSeek 无隶属、背书或维护关系。** 按现状提供，无 SLA，采用 Apache-2.0 许可。
 
-- 状态：**仓库当前版本为 `0.2.7`（尚未发布至 npm）；npm 最新已发布版本为 `0.2.6`**。
+- 状态：**仓库当前版本为 `0.2.8`（尚未发布至 npm）；npm 最新已发布版本为 `0.2.7`**。
 - 运行时：纯 ESM JavaScript，Node `^24.22.3 || >=26.13.1`，无构建步骤；`src/core.js`、`src/enforce.js`、`src/meter.js`、`src/pressure.js` 均无 `@deepseek-ai/*` 依赖。
 
 ## 为什么
@@ -15,13 +15,13 @@ DSH 自带的 `@deepseek-ai/dsh-token-meter` 是计量服务，只观测不决�
 
 ## 安装
 
-从 npm 安装已发布版本（最新 `0.2.6`）：
+从 npm 安装已发布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-quota
 ```
 
-或从本仓库检出目录安装（仓库当前版本 `0.2.7`，尚未发布至 npm）：
+或从本仓库检出目录安装（仓库当前版本 `0.2.8`，尚未发布至 npm）：
 
 ```sh
 npm install

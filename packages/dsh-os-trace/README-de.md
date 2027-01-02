@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Community-Projekt. Nicht mit DeepSeek verbunden, nicht gesponsert und nicht offiziell unterstützt.** Apache-2.0. Kein SLA, keine Gewährleistung.
-> Neueste npm-Version: `0.2.6`. Aktuelle Repository-Version: `0.2.7` (noch unveröffentlicht).
+> Neueste npm-Version: `0.2.7`. Aktuelle Repository-Version: `0.2.8` (noch unveröffentlicht).
 
 Kausales Audit und manipulationssichere Evidence-Bundles für DSH-Agentenläufe: verknüpft Spans über `parentId`, versiegelt eine SHA-256-Hashkette und ermöglicht Export, Schwärzung, HMAC-SHA256-Signatur und Prüfung.
 
@@ -15,13 +15,13 @@ Flache Session-Logs zeigen weder kausale Graphen über Tools, Subagenten und Job
 
 Voraussetzungen: Node.js `^24.22.3 || >=26.13.1`, DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`.
 
-Veröffentlichte npm-Version (`0.2.6`) installieren:
+Veröffentlichte npm-Version (`0.2.7`) installieren:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-trace
 ```
 
-Oder lokal aus diesem Repository (`0.2.7`, noch unveröffentlicht):
+Oder lokal aus diesem Repository (`0.2.8`, noch unveröffentlicht):
 
 ```sh
 dsh plugin --profile <name> add ./packages/dsh-os-trace

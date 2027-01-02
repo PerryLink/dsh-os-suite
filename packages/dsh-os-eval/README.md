@@ -4,7 +4,7 @@
 
 > 面向 DSH Agent 的回归评测门禁：用例定义、基线对比与 CI 裁决。
 
-**仓库当前版本 `0.2.7`（尚未发布至 npm）；npm 最新已发布版本 `0.2.6` · 纯 ESM + JSDoc · Node `^24.22.3 || >=26.13.1` · Apache-2.0**
+**仓库当前版本 `0.2.8`（尚未发布至 npm）；npm 最新已发布版本 `0.2.7` · 纯 ESM + JSDoc · Node `^24.22.3 || >=26.13.1` · Apache-2.0**
 
 社区独立项目，与 DeepSeek 无隶属关系，无 SLA、无担保。
 
@@ -19,13 +19,13 @@
 
 ## 安装
 
-从 npm 安装已发布版本（最新 `0.2.6`）：
+从 npm 安装已发布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-eval
 ```
 
-或从本仓库检出目录安装（仓库当前版本 `0.2.7`，尚未发布至 npm）：
+或从本仓库检出目录安装（仓库当前版本 `0.2.8`，尚未发布至 npm）：
 
 ```sh
 npm install
@@ -65,7 +65,7 @@ dsh plugin --profile <name> add ./packages/dsh-os-eval
 - 核心逻辑无模型调用、无网络、无 shell；仅在显式传入 `sessionFile` 时读单文件，传入 `liveSessionId` 时读单会话，显式 `eval_watch` 时监听单会话。
 - `eval_report` 仅输出摘要，不输出正文与原始工具参数；所有状态驻留内存，重启清空。
 
-## 限制（0.2.7）
+## 限制（0.2.8）
 
 - 不支持 `.jsonl.zstd`、目录扫描或 ZIP 压缩包；不重新调用模型生成新回复。
 - 仅支持同步 runner（返回 Promise 抛出 `ASYNC_RUNNER_UNSUPPORTED`）；每用例只保留最新一次运行结果。

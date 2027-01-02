@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **社群專案。與 DeepSeek 無隸屬、贊助或背書關係。** Apache-2.0，無 SLA、無擔保。
-> npm 最新已發布版本：`0.2.6`；倉庫當前版本：`0.2.7`（尚未發布至 npm）。
+> npm 最新已發布版本：`0.2.7`；倉庫當前版本：`0.2.8`（尚未發布至 npm）。
 
 `dsh-os-catalog` 是一個 DSH 外掛，為 Agent 提供按「意圖」檢索的本地能力目錄，回傳工具、外掛、MCP、Skill 與命令的排序清單、權限、成本、健康狀態與命中理由。
 
@@ -13,13 +13,13 @@
 
 ## 安裝
 
-從 npm 安裝已發布版本（最新 `0.2.6`）：
+從 npm 安裝已發布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-catalog
 ```
 
-或從本倉庫檢出目錄安裝（倉庫當前版本 `0.2.7`，尚未發布）：
+或從本倉庫檢出目錄安裝（倉庫當前版本 `0.2.8`，尚未發布）：
 
 ```sh
 npm install

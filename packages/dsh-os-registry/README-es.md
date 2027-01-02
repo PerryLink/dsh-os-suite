@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Proyecto comunitario. Sin afiliación, patrocinio ni respaldo de DeepSeek.** Apache-2.0. Sin SLA ni garantía.
-> Última versión publicada en npm: `0.2.6`. Versión actual del repositorio: `0.2.7` (pendiente de publicación).
+> Última versión publicada en npm: `0.2.7`. Versión actual del repositorio: `0.2.8` (pendiente de publicación).
 
 Registro local de servicios y puertos para servidores de desarrollo iniciados por agentes de DSH: asignación de puertos, leases con TTL y recuperación automática al expirar.
 
@@ -15,13 +15,13 @@ Cuando un agente inicia varios servidores de desarrollo, los conflictos de puert
 
 Requisitos: Node.js `^24.22.3 || >=26.13.1`, DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0` (ESM puro + JSDoc, sin compilación).
 
-Instalar la versión publicada en npm (`0.2.6`):
+Instalar la versión publicada en npm (`0.2.7`):
 
 ```sh
 dsh plugin --profile <name> add dsh-os-registry
 ```
 
-O instalar localmente desde este repositorio (versión actual `0.2.7`, pendiente de publicación):
+O instalar localmente desde este repositorio (versión actual `0.2.8`, pendiente de publicación):
 
 ```sh
 dsh plugin --profile <name> add ./packages/dsh-os-registry

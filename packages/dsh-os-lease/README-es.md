@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Proyecto comunitario. Sin afiliación, patrocinio ni respaldo de DeepSeek.** Apache-2.0. Sin SLA ni garantía.
-> Última versión publicada en npm: `0.2.6`. Versión actual del repositorio: `0.2.7` (pendiente de publicación).
+> Última versión publicada en npm: `0.2.7`. Versión actual del repositorio: `0.2.8` (pendiente de publicación).
 
 Leases de rutas de workspace, bloqueos conectables y planes de transacción multiarchivo para agentes DSH en paralelo: dry-run por defecto, con escritura atómica por archivo y rollback mediante journal al activar `apply: true` y `root`.
 
@@ -13,13 +13,13 @@ Leases de rutas de workspace, bloqueos conectables y planes de transacción mult
 
 ## Instalación
 
-Instalar la versión publicada en npm (`0.2.6`):
+Instalar la versión publicada en npm (`0.2.7`):
 
 ```sh
 dsh plugin --profile <name> add dsh-os-lease
 ```
 
-O instalar localmente desde este repositorio (`0.2.7`, pendiente de publicación):
+O instalar localmente desde este repositorio (`0.2.8`, pendiente de publicación):
 
 ```sh
 npm install

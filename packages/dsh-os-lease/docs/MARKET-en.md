@@ -13,4 +13,4 @@ Workspace path leases, pluggable locks, and multi-file transaction plans for par
 ## Boundaries
 
 - Per-file atomic (not multi-file crash-atomic); refuses symlinks; leases live in memory while journals and locks live under `<root>/.dsh-os-lease/`.
-- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.6`; current repository version is `0.2.7` (pending npm publish).
+- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.7`; current repository version is `0.2.8` (pending npm publish).

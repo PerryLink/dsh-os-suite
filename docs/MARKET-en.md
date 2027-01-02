@@ -19,4 +19,4 @@ Six lightweight governance plugins supplying the missing nervous system for Deep
 ## Release & Compliance Notes
 
 - Independent community project under Apache-2.0; not affiliated with, sponsored by, or endorsed by DeepSeek.
-- Latest published npm version is `0.2.6`; current repository version is `0.2.7` (pending npm publish).
+- Latest published npm version is `0.2.7`; current repository version is `0.2.8` (pending npm publish).

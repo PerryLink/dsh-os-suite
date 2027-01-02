@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Community project. Not affiliated with, sponsored by, or endorsed by DeepSeek.** Apache-2.0. No SLA, no warranty.
-> npm 最新已发布版本为 `0.2.6`；仓库当前版本为 `0.2.7`（尚未发布至 npm）。
+> npm 最新已发布版本为 `0.2.7`；仓库当前版本为 `0.2.8`（尚未发布至 npm）。
 
 > **一句话**：给 DSH Agent 一个按「意图」而不是按文件名找能力的本地能力目录。
 
@@ -26,13 +26,13 @@ schema，也不执行工具，只是在「想做什么」和「调哪个能力�
 
 ## 安装
 
-从 npm 安装已发布版本（最新 `0.2.6`）：
+从 npm 安装已发布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-catalog
 ```
 
-或从本仓库检出目录安装（当前仓库版本 `0.2.7`，尚未发布至 npm）：
+或从本仓库检出目录安装（当前仓库版本 `0.2.8`，尚未发布至 npm）：
 
 ```sh
 npm install

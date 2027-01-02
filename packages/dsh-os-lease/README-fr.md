@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Projet communautaire. Non affilié, non sponsorisé et non approuvé par DeepSeek.** Apache-2.0. Sans SLA ni garantie.
-> Dernière version publiée sur npm : `0.2.6`. Version actuelle du dépôt : `0.2.7` (en attente de publication).
+> Dernière version publiée sur npm : `0.2.7`. Version actuelle du dépôt : `0.2.8` (en attente de publication).
 
 Baux de chemins d'espace de travail, verrous enfichables et plans de transaction multi-fichiers pour agents DSH parallèles : mode dry-run par défaut, avec écriture atomique par fichier et rollback par journal via `apply: true` et `root`.
 
@@ -13,13 +13,13 @@ Baux de chemins d'espace de travail, verrous enfichables et plans de transaction
 
 ## Installation
 
-Installer la version publiée sur npm (`0.2.6`) :
+Installer la version publiée sur npm (`0.2.7`) :
 
 ```sh
 dsh plugin --profile <name> add dsh-os-lease
 ```
 
-Ou installer localement depuis ce dépôt (`0.2.7`, non encore publiée) :
+Ou installer localement depuis ce dépôt (`0.2.8`, non encore publiée) :
 
 ```sh
 npm install

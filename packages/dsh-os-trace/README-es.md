@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Proyecto comunitario. Sin afiliación, patrocinio ni respaldo de DeepSeek.** Apache-2.0. Sin SLA ni garantía.
-> Última versión publicada en npm: `0.2.6`. Versión actual del repositorio: `0.2.7` (pendiente de publicación).
+> Última versión publicada en npm: `0.2.7`. Versión actual del repositorio: `0.2.8` (pendiente de publicación).
 
 Auditoría causal y paquetes de evidencia a prueba de manipulación para ejecuciones de agentes DSH: enlaza spans por `parentId`, sella una cadena SHA-256 y permite exportar, redactar, firmar con HMAC-SHA256 y verificar.
 
@@ -15,13 +15,13 @@ Los registros planos de sesión no muestran grafos causales entre herramientas, 
 
 Requisitos: Node.js `^24.22.3 || >=26.13.1`, DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`.
 
-Instalar la versión publicada en npm (`0.2.6`):
+Instalar la versión publicada en npm (`0.2.7`):
 
 ```sh
 dsh plugin --profile <name> add dsh-os-trace
 ```
 
-O instalar localmente desde este repositorio (`0.2.7`, pendiente de publicación):
+O instalar localmente desde este repositorio (`0.2.8`, pendiente de publicación):
 
 ```sh
 dsh plugin --profile <name> add ./packages/dsh-os-trace

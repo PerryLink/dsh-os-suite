@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Community project. Not affiliated with, sponsored by, or endorsed by DeepSeek.** Apache-2.0. No SLA, no warranty.
-> Latest published npm version: `0.2.6`. Current repository version: `0.2.7` (pending npm publish).
+> Latest published npm version: `0.2.7`. Current repository version: `0.2.8` (pending npm publish).
 
 Causal audit and tamper-evident evidence bundles for DSH agent runs: link spans into parent-child causal chains, seal completed spans in a SHA-256 hash chain, and export, redact, sign, and verify bundles.
 
@@ -15,13 +15,13 @@ Flat session logs record what happened, but do not expose cross-tool/subagent/jo
 
 Requires Node.js `^24.22.3 || >=26.13.1` and DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`.
 
-Install the published release (`0.2.6`) from npm:
+Install the published release (`0.2.7`) from npm:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-trace
 ```
 
-Or install locally from this repository checkout (`0.2.7`, pending npm publish):
+Or install locally from this repository checkout (`0.2.8`, pending npm publish):
 
 ```sh
 dsh plugin --profile <name> add ./packages/dsh-os-trace

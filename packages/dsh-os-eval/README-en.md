@@ -4,7 +4,7 @@
 
 > Regression eval gates for DSH agents: case definitions, baseline comparison and CI verdicts.
 
-**Repo version `0.2.7` (pending npm publish); latest published npm version `0.2.6` · pure ESM + JSDoc · Node `^24.22.3 || >=26.13.1` · Apache-2.0**
+**Repo version `0.2.8` (pending npm publish); latest published npm version `0.2.7` · pure ESM + JSDoc · Node `^24.22.3 || >=26.13.1` · Apache-2.0**
 
 A community project. Not affiliated with DeepSeek. No SLA, no warranty.
 
@@ -14,13 +14,13 @@ Agents and prompts change quickly, and silent token regressions or broken tool i
 
 ## Install
 
-Install the published release (`0.2.6`) from npm:
+Install the published release (`0.2.7`) from npm:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-eval
 ```
 
-Or install from this repository checkout (current repo version `0.2.7`, pending npm publish):
+Or install from this repository checkout (current repo version `0.2.8`, pending npm publish):
 
 ```sh
 npm install
@@ -60,7 +60,7 @@ Every check in `expect` must pass (`contains`, `equals`, `maxSteps`, `maxTokens`
 - No model calls, outbound network requests, or shell execution. Explicit single-path `sessionFile`, single-id `liveSessionId`, and explicit `eval_watch` only.
 - `eval_report` omits raw outputs and tool arguments; all state lives in memory only.
 
-## Limitations (0.2.7)
+## Limitations (0.2.8)
 
 - No `.jsonl.zstd`, directory traversal, ZIP archives, or live model re-execution.
 - Synchronous runners only (`ASYNC_RUNNER_UNSUPPORTED` on Promise); one latest run per case; no persistence or UI dashboard.

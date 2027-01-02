@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Community project. Not affiliated with, sponsored by, or endorsed by DeepSeek.** Apache-2.0. No SLA, no warranty.
-> Latest published npm version: `0.2.6`. Current repository version: `0.2.7` (pending npm publish).
+> Latest published npm version: `0.2.7`. Current repository version: `0.2.8` (pending npm publish).
 
 Local service and port registry for dev servers started by DSH agents: allocate ports, register TTL leases, and automatically reclaim expired entries.
 
@@ -15,13 +15,13 @@ When agents launch multiple dev servers to verify changes, port collisions and f
 
 Requires Node.js `^24.22.3 || >=26.13.1` and DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0` (pure ESM + JSDoc, no build step).
 
-Install the published release (`0.2.6`) from npm:
+Install the published release (`0.2.7`) from npm:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-registry
 ```
 
-Or install locally from this repository checkout (current repo version `0.2.7`, pending npm publish):
+Or install locally from this repository checkout (current repo version `0.2.8`, pending npm publish):
 
 ```sh
 dsh plugin --profile <name> add ./packages/dsh-os-registry

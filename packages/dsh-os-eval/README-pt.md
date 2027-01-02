@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > Portões de avaliação de regressão para agentes DSH: casos, comparação com baselines e veredictos de CI.
-> Versão atual do repositório `0.2.7` (pendente de publicação); última versão no npm `0.2.6` · Apache-2.0 · Projeto comunitário sem afiliação com a DeepSeek.
+> Versão atual do repositório `0.2.8` (pendente de publicação); última versão no npm `0.2.7` · Apache-2.0 · Projeto comunitário sem afiliação com a DeepSeek.
 
 ## Por que existe
 
@@ -11,13 +11,13 @@ Alterações em prompts ou ferramentas podem causar regressões silenciosas. `ds
 
 ## Instalação
 
-Instalar a versão publicada no npm (`0.2.6`):
+Instalar a versão publicada no npm (`0.2.7`):
 
 ```sh
 dsh plugin --profile <name> add dsh-os-eval
 ```
 
-Ou instalar localmente deste repositório (`0.2.7`, pendente de publicação):
+Ou instalar localmente deste repositório (`0.2.8`, pendente de publicação):
 
 ```sh
 npm install
@@ -51,7 +51,7 @@ Todas as verificações em `expect` (`contains`, `equals`, `maxSteps`, `maxToken
 
 Sem chamadas a modelos, rede ou shell; `eval_report` emite apenas resumos e o estado permanece apenas em memória.
 
-## Limitações (0.2.7)
+## Limitações (0.2.8)
 
 Sem `.jsonl.zstd`, varredura de diretórios ou runners assíncronos; mantém apenas a última execução por caso.
 

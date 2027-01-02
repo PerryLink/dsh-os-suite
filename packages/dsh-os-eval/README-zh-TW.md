@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > 面向 DSH Agent 的回歸評測門禁：用例定義、基線對比與 CI 裁決。
-> 倉庫當前版本 `0.2.7`（尚未發布至 npm）；npm 最新已發布版本 `0.2.6` · Apache-2.0 · 社群獨立專案，與 DeepSeek 無隸屬關係。
+> 倉庫當前版本 `0.2.8`（尚未發布至 npm）；npm 最新已發布版本 `0.2.7` · Apache-2.0 · 社群獨立專案，與 DeepSeek 無隸屬關係。
 
 ## 為什麼需要它
 
@@ -11,13 +11,13 @@
 
 ## 安裝
 
-從 npm 安裝已發布版本（最新 `0.2.6`）：
+從 npm 安裝已發布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-eval
 ```
 
-或從本倉庫本地安裝（`0.2.7`，尚未發布）：
+或從本倉庫本地安裝（`0.2.8`，尚未發布）：
 
 ```sh
 npm install
@@ -51,7 +51,7 @@ dsh plugin --profile <name> add ./packages/dsh-os-eval
 
 無模型呼叫、無網路、無 shell；所有狀態存於記憶體，報告僅輸出摘要。
 
-## 限制（0.2.7）
+## 限制（0.2.8）
 
 不支援 `.jsonl.zstd`、目錄掃描或非同步 runner；每用例僅保留最新一次結果，無持久化。
 

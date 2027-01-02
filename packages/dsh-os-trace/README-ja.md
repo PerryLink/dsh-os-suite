@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **コミュニティプロジェクト。DeepSeek との提携・後援・公式承認はありません。** Apache-2.0、SLA なし・無保証。
-> npm 最新公開版：`0.2.6`、リポジトリ現在版：`0.2.7`（未公開）。
+> npm 最新公開版：`0.2.7`、リポジトリ現在版：`0.2.8`（未公開）。
 
 DSH エージェント実行向けの因果監査と改ざん検知エビデンスバンドル：span を親子因果グラフとして記録し、SHA-256 ハッシュチェーンで封緘・マスキング・署名・検証します。
 
@@ -15,13 +15,13 @@ DSH エージェント実行向けの因果監査と改ざん検知エビデン�
 
 要件：Node.js `^24.22.3 || >=26.13.1`、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。
 
-npm 公開版（最新 `0.2.6`）をインストール：
+npm 公開版（最新 `0.2.7`）をインストール：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-trace
 ```
 
-リポジトリ版（`0.2.7`、未公開）をローカルからインストール：
+リポジトリ版（`0.2.8`、未公開）をローカルからインストール：
 
 ```sh
 dsh plugin --profile <name> add ./packages/dsh-os-trace

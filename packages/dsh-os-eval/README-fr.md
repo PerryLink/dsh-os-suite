@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > Portes d'évaluation de régression pour agents DSH : cas, comparaison de baselines et verdicts CI.
-> Version actuelle du dépôt `0.2.7` (en attente de publication) ; dernière version npm `0.2.6` · Apache-2.0 · Projet communautaire non affilié à DeepSeek.
+> Version actuelle du dépôt `0.2.8` (en attente de publication) ; dernière version npm `0.2.7` · Apache-2.0 · Projet communautaire non affilié à DeepSeek.
 
 ## Pourquoi
 
@@ -11,13 +11,13 @@ Les évolutions de prompts ou d'outils peuvent provoquer des régressions silenc
 
 ## Installation
 
-Installer la version publiée sur npm (`0.2.6`) :
+Installer la version publiée sur npm (`0.2.7`) :
 
 ```sh
 dsh plugin --profile <name> add dsh-os-eval
 ```
 
-Ou installer localement depuis ce dépôt (`0.2.7`, non encore publiée) :
+Ou installer localement depuis ce dépôt (`0.2.8`, non encore publiée) :
 
 ```sh
 npm install
@@ -51,7 +51,7 @@ Chaque contrôle de `expect` (`contains`, `equals`, `maxSteps`, `maxTokens`) doi
 
 Aucun appel modèle, réseau ou shell ; `eval_report` ne renvoie que des résumés et l'état reste en mémoire.
 
-## Limites (0.2.7)
+## Limites (0.2.8)
 
 Pas de `.jsonl.zstd`, de parcours de répertoires ni de runners asynchrones ; une seule dernière exécution par cas.
 

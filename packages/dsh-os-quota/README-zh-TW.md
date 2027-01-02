@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > 社群專案，與 DeepSeek 無隸屬關係；Apache-2.0，無 SLA。
-> 倉庫當前版本 `0.2.7`（尚未發布至 npm）；npm 最新已發布版本 `0.2.6`。
+> 倉庫當前版本 `0.2.8`（尚未發布至 npm）；npm 最新已發布版本 `0.2.7`。
 
 面向 DSH Agent 的 token、任務與磁碟預算治理外掛：提供准入判定、可選執行前攔截、自動會話計量與上下文壓力門禁。
 
@@ -13,13 +13,13 @@
 
 ## 安裝
 
-從 npm 安裝已發布版本（最新 `0.2.6`）：
+從 npm 安裝已發布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-quota
 ```
 
-或從本倉庫本地安裝（`0.2.7`，尚未發布）：
+或從本倉庫本地安裝（`0.2.8`，尚未發布）：
 
 ```sh
 npm install

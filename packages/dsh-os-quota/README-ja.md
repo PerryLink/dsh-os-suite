@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > コミュニティプロジェクト（DeepSeek とは無関係）。Apache-2.0、SLA なし。
-> リポジトリ現在版 `0.2.7`（未公開）、npm 最新公開版 `0.2.6`。
+> リポジトリ現在版 `0.2.8`（未公開）、npm 最新公開版 `0.2.7`。
 
 DSH エージェント向けの token・ジョブ・ディスク予算ガバナンスプラグインです。アドミッション判定、オプトイン強制ゲート、自動セッション計測、コンテキスト圧ゲートを提供します。
 
@@ -13,13 +13,13 @@ DSH エージェント向けの token・ジョブ・ディスク予算ガバナ�
 
 ## インストール
 
-npm 公開版（最新 `0.2.6`）をインストール：
+npm 公開版（最新 `0.2.7`）をインストール：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-quota
 ```
 
-リポジトリ版（`0.2.7`、未公開）をローカルからインストール：
+リポジトリ版（`0.2.8`、未公開）をローカルからインストール：
 
 ```sh
 npm install

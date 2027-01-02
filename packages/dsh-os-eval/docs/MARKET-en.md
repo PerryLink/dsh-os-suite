@@ -13,4 +13,4 @@ Regression evaluation gates for DeepSeek Harness (DSH) agents: declarative cases
 ## Boundaries
 
 - In-memory gate only; no model calls, no outbound network requests, synchronous runners only, no persistence.
-- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.6`; current repository version is `0.2.7` (pending npm publish).
+- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.7`; current repository version is `0.2.8` (pending npm publish).

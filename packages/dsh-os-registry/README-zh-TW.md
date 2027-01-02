@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **社群專案。與 DeepSeek 無隸屬、贊助或背書關係。** Apache-2.0，無 SLA、無擔保。
-> npm 最新已發布版本：`0.2.6`；倉庫當前版本：`0.2.7`（尚未發布至 npm）。
+> npm 最新已發布版本：`0.2.7`；倉庫當前版本：`0.2.8`（尚未發布至 npm）。
 
 給 DSH Agent 啟動的 dev server 分配連接埠、登記租約、到期自動回收的本地服務註冊表。
 
@@ -15,13 +15,13 @@ Agent 驗證改動時常同時啟動多個 dev server，容易造成連接埠衝
 
 需求：Node.js `^24.22.3 || >=26.13.1`、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`（純 ESM + JSDoc，無建置步驟）。
 
-從 npm 安裝已發布版本（最新 `0.2.6`）：
+從 npm 安裝已發布版本（最新 `0.2.7`）：
 
 ```sh
 dsh plugin --profile <name> add dsh-os-registry
 ```
 
-或從本倉庫本地安裝（倉庫當前版本 `0.2.7`，尚未發布）：
+或從本倉庫本地安裝（倉庫當前版本 `0.2.8`，尚未發布）：
 
 ```sh
 dsh plugin --profile <name> add ./packages/dsh-os-registry

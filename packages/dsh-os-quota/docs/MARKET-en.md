@@ -13,4 +13,4 @@ Per-scope token, job, and disk budget governance for DeepSeek Harness (DSH) agen
 ## Boundaries
 
 - Advisory by default; even with `enforce: true`, acts only as a tool-call budget gate and never interrupts an active LLM request or replaces sandboxing.
-- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.6`; current repository version is `0.2.7` (pending npm publish).
+- Independent community project under Apache-2.0, not affiliated with DeepSeek. Latest npm release is `0.2.7`; current repository version is `0.2.8` (pending npm publish).

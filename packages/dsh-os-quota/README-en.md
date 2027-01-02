@@ -6,7 +6,7 @@
 
 > Community project. **Not affiliated with, endorsed by, or maintained by DeepSeek.** Provided as-is, with no SLA. Licensed under Apache-2.0.
 
-- Status: **Current repository version `0.2.7` (pending npm publish); latest published npm version is `0.2.6`**.
+- Status: **Current repository version `0.2.8` (pending npm publish); latest published npm version is `0.2.7`**.
 - Runtime: pure ESM JavaScript, Node `^24.22.3 || >=26.13.1`, no build step, zero `@deepseek-ai/*` imports in `src/core.js`, `src/enforce.js`, `src/meter.js`, or `src/pressure.js`.
 
 ## Why
@@ -15,13 +15,13 @@
 
 ## Install
 
-Install the published release (`0.2.6`) from npm:
+Install the published release (`0.2.7`) from npm:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-quota
 ```
 
-Or install from this repository checkout (current repo version `0.2.7`, pending npm publish):
+Or install from this repository checkout (current repo version `0.2.8`, pending npm publish):
 
 ```sh
 npm install

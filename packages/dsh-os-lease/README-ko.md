@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **커뮤니티 프로젝트입니다. DeepSeek과 제휴, 후원 또는 공식 보증 관계가 없습니다.** Apache-2.0, SLA 없음, 무보증.
-> npm 최신 배포 버전: `0.2.6` / 저장소 현재 버전: `0.2.7` (미배포).
+> npm 최신 배포 버전: `0.2.7` / 저장소 현재 버전: `0.2.8` (미배포).
 
 병렬 DSH 에이전트를 위한 워크스페이스 경로 리스, 교체 가능한 파일 락, 다중 파일 트랜잭션 계획 플러그인입니다. 기본값은 dry-run이며 `apply: true`와 `root` 설정 시에만 원자적 파일 쓰기와 저널 롤백을 수행합니다.
 
@@ -13,13 +13,13 @@
 
 ## 설치
 
-npm 배포판(최신 `0.2.6`) 설치:
+npm 배포판(최신 `0.2.7`) 설치:
 
 ```sh
 dsh plugin --profile <name> add dsh-os-lease
 ```
 
-저장소 로컬 설치(`0.2.7`, 미배포):
+저장소 로컬 설치(`0.2.8`, 미배포):
 
 ```sh
 npm install

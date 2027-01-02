@@ -3,7 +3,7 @@
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > Puertas de evaluación de regresión para agentes DSH: casos, comparación con líneas base y veredictos de CI.
-> Versión actual del repositorio `0.2.7` (pendiente de publicación); última versión en npm `0.2.6` · Apache-2.0 · Proyecto comunitario sin afiliación con DeepSeek.
+> Versión actual del repositorio `0.2.8` (pendiente de publicación); última versión en npm `0.2.7` · Apache-2.0 · Proyecto comunitario sin afiliación con DeepSeek.
 
 ## Por qué existe
 
@@ -11,13 +11,13 @@ Los cambios de prompts o herramientas pueden introducir regresiones silenciosas.
 
 ## Instalación
 
-Instalar la versión publicada en npm (`0.2.6`):
+Instalar la versión publicada en npm (`0.2.7`):
 
 ```sh
 dsh plugin --profile <name> add dsh-os-eval
 ```
 
-O instalar localmente desde este repositorio (`0.2.7`, pendiente de publicación):
+O instalar localmente desde este repositorio (`0.2.8`, pendiente de publicación):
 
 ```sh
 npm install
@@ -51,7 +51,7 @@ Todas las comprobaciones de `expect` (`contains`, `equals`, `maxSteps`, `maxToke
 
 Sin llamadas a modelos, red ni shell; `eval_report` solo expone resúmenes y el estado vive únicamente en memoria.
 
-## Limitaciones (0.2.7)
+## Limitaciones (0.2.8)
 
 No admite `.jsonl.zstd`, recorrido de directorios ni runners asíncronos; conserva solo la última ejecución por caso.
 
