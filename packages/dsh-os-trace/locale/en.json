@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-trace",
+  "description": "Causal audit and SHA-256 tamper-evident evidence bundles for DSH agent runs, with redaction, HMAC signing, and offline OTLP/JSON interop.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

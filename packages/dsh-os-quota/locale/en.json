@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-quota",
+  "description": "Token, job, and disk budget governance for DSH agents with admission decisions, opt-in enforcement, auto-metering, and context-pressure gating.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

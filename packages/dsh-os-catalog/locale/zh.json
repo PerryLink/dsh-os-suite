@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-catalog",
+  "description": "面向 DSH Agent 的意图型本地能力目录：检索、预检与登记工具/插件/MCP/Skill 能力。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

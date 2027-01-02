@@ -1,15 +1,14 @@
 # dsh-os-registry
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Community project. Not affiliated with, sponsored by, or endorsed by DeepSeek.** Apache-2.0. No SLA, no warranty.
-
 
 > 给 DSH Agent 启动的 dev server 发端口、登记租约、到期自动回收的本地服务注册表。
 >
 > Local service and port registry for dev servers started by DSH agents.
 
-**状态：0.2.7 兼容版本已准备（待发布）；npm 最新为 0.2.6。** 社区项目，非 DeepSeek 官方项目，Apache-2.0，无 SLA。
+**状态：仓库当前版本 `0.2.7`（尚未发布至 npm）；npm 最新已发布版本为 `0.2.6`。** 社区项目，非 DeepSeek 官方项目，Apache-2.0，无 SLA。
 
 ## 为什么
 
@@ -22,27 +21,27 @@
 
 ## 安装
 
-要求 Node.js 24+、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。包是纯 ESM JavaScript + JSDoc，无构建步骤。
+要求 Node.js `^24.22.3 || >=26.13.1`、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。包是纯 ESM JavaScript + JSDoc，无构建步骤。
 
-npm 发布后：
+从 npm 安装已发布版本（最新 `0.2.6`）：
 
 ```sh
-dsh plugin --profile <your-profile> add dsh-os-registry
-dsh --profile <your-profile>
+dsh plugin --profile <name> add dsh-os-registry
+dsh --profile <name>
 ```
 
-从本仓库本地安装（当前可用）：
+从本仓库本地安装（仓库当前版本 `0.2.7`，尚未发布至 npm）：
 
 ```sh
 # 在 dsh-os-suite/ 根目录
-dsh plugin --profile <your-profile> add ./packages/dsh-os-registry
-dsh --profile <your-profile> --dump-config   # 应出现 "# == dsh-os-registry" 层
+dsh plugin --profile <name> add ./packages/dsh-os-registry
+dsh --profile <name> --dump-config   # 应出现 "# == dsh-os-registry" 层
 ```
 
 移除：
 
 ```sh
-dsh plugin --profile <your-profile> remove dsh-os-registry
+dsh plugin --profile <name> remove dsh-os-registry
 ```
 
 ## 三个工具

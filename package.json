@@ -9,7 +9,9 @@
     "test": "node --test packages/dsh-os-*/test/*.test.js",
     "test:integration": "node --test test/integration/*.test.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-functions=80 --test-coverage-branches=70 packages/dsh-os-*/test/*.test.js",
-    "check:docs": "node scripts/check-docs.mjs"
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:readmes": "node scripts/check-readme-sync.mjs",
+    "check": "npm test && npm run test:integration && npm run check:docs && npm run check:readmes"
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1"

@@ -13,7 +13,7 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.4.1-alpha.1`（2026-12-29，6 包 26 工具已对齐 PTC 默认模式 `output.schema` / 只读 `isConcurrencySafe` 与 Node `^24.22.3 || >=26.13.1`）。
 
-[English](README-en.md) · **简体中文** · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 [![CI](https://github.com/PerryLink/dsh-os-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/dsh-os-suite/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)

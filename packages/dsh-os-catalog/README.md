@@ -1,9 +1,9 @@
 # dsh-os-catalog
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Community project. Not affiliated with, sponsored by, or endorsed by DeepSeek.** Apache-2.0. No SLA, no warranty.
-
+> npm 最新已发布版本为 `0.2.6`；仓库当前版本为 `0.2.7`（尚未发布至 npm）。
 
 > **一句话**：给 DSH Agent 一个按「意图」而不是按文件名找能力的本地能力目录。
 
@@ -26,10 +26,15 @@ schema，也不执行工具，只是在「想做什么」和「调哪个能力�
 
 ## 安装
 
-当前**未发布到 npm**。从本仓库的 `04-build/dsh-os-suite` 检出目录安装：
+从 npm 安装已发布版本（最新 `0.2.6`）：
 
 ```sh
-cd 04-build/dsh-os-suite
+dsh plugin --profile <name> add dsh-os-catalog
+```
+
+或从本仓库检出目录安装（当前仓库版本 `0.2.7`，尚未发布至 npm）：
+
+```sh
 npm install
 node --test packages/dsh-os-catalog/test/*.test.js
 
@@ -38,7 +43,7 @@ dsh plugin --profile dev add ./packages/dsh-os-catalog
 dsh --profile dev --dump-config   # 应能看到 dsh-os-catalog 层
 ```
 
-要求：Node 24（无构建步骤，纯 ESM + JSDoc），DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。
+要求：Node `^24.22.3 || >=26.13.1`（无构建步骤，纯 ESM + JSDoc），DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。
 
 安装后有两种方式填充目录：
 

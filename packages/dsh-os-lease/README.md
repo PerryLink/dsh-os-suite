@@ -1,364 +1,82 @@
 # dsh-os-lease
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> **Community project. Not affiliated with, sponsored by, or endorsed by DeepSeek.**
-> Apache-2.0. No SLA, no warranty. This is an early MVP.
+> **社区项目。与 DeepSeek 无隶属、赞助或背书关系。**
+> Apache-2.0，无 SLA、无担保。早期 MVP；npm 最新已发布版本为 `0.2.6`，仓库当前版本为 `0.2.7`（尚未发布至 npm）。
 
-**Workspace lease intents, pluggable locks, and multi-file transaction plans for parallel DSH agents.**
+**面向并行 DSH Agent 的工作区路径租约、可插拔文件锁与多文件事务规划。**
 
-`dsh-os-lease` lets several agents work in one workspace without silently
-overwriting each other. An agent reserves workspace-relative paths with a
-time-to-live lease, stages intended file bodies as a patchset, and commits or
-rolls back the patchset as one logical unit. The default is **dry-run**: commit
-returns a write plan and touches nothing. Opt in with `apply: true` plus an
-explicit `root`, and commit writes each file atomically and keeps a recoverable
-journal for rollback.
+`dsh-os-lease` 让多个 Agent 在同一工作区协作而不会静默覆盖彼此改动：先按路径段边界申请带 TTL 的租约，再将多文件改动暂存为 patchset，作为单一逻辑单元提交或回滚。默认处于 **dry-run（仅规划）** 模式，提交仅返回写入计划而不改动磁盘；只有显式配置 `apply: true` 与 `root` 后，才会逐文件原子写入并记录可恢复 journal。
 
-## Why: worktrees isolate, they do not coordinate
+## 为什么：worktree 负责隔离，不负责协调
 
-`git worktree` solves *build isolation*: each agent gets its own checkout, so
-one agent's build cannot dirty another's. It does not solve *coordination*:
+`git worktree` 解决的是构建隔离，而非共享工作区协调：
 
-- Two agents can target the same repository, branch, or workspace when a
-  worktree per agent is impractical (large repos, generated assets, shared
-  fixtures, or tools that do not understand worktrees).
-- Worktrees do not say who is about to edit `src/api/routes.ts`, so two agents
-  can produce conflicting multi-file edits that only surface as a merge
-  conflict later.
-- A multi-file edit is not atomic at the intent level: agent B can start from
-  half of agent A's plan.
-- A crashed agent leaves no expiring reservation behind.
+- 大仓库、共享构建产物或不支持 worktree 的工具往往需要多个 Agent 共享同一工作区；
+- worktree 无法声明「谁正在修改 `src/api/routes.ts`」，冲突只能拖到合并阶段才暴露；
+- 多文件改动在意图层不是原子的，Agent 崩溃也不会自动释放未过期占用。
 
-Leases add the missing coordination layer: segment-boundary path exclusivity
-with an injectable clock and automatic expiry. Patchsets add two-phase intent:
-validate and record a whole multi-file change, then commit it as one sorted
-write set or roll it back to the recorded pre-images. Worktrees and leases are
-complementary — use worktrees when you need full checkout isolation, and leases
-when agents must share one workspace safely.
+租约补上路径段互斥与 TTL 自动过期，patchset 补上两阶段提交与回滚日志，与 worktree 互补。
 
-## Install
+## 安装
 
-The package is **published as `dsh-os-lease@0.2.6`; the current `0.2.7` release is pending publication**. From npm:
+从 npm 安装已发布版本（最新 `0.2.6`）：
+
+```sh
+dsh plugin --profile <name> add dsh-os-lease
+```
+
+或从本仓库检出目录安装（仓库当前版本 `0.2.7`，尚未发布至 npm）：
 
 ```sh
 npm install
 node --test packages/dsh-os-lease/test/*.test.js
+dsh plugin --profile <name> add ./packages/dsh-os-lease
 ```
 
-Once published, it is a standard DSH bundle:
+要求：Node `^24.22.3 || >=26.13.1`、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`（纯 ESM + JSDoc，无构建步骤）。
 
-```sh
-dsh plugin add dsh-os-lease
-```
+配置项支持：`apply`（默认 `false`）、`root`（显式允许写入的根目录）、`verifyBefore`（是否校验调用方传入的 pre-image）、`lockProvider`（可插拔锁实现）、`lockTtlMs`（锁租期毫秒）、`lockOwner`（锁持有者标识）。
 
-Requirements: DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`, Node `^22.19.0 || >=24.9.0` (pure ESM
-JavaScript, JSDoc types, no build step).
+## 工具
 
-## Tools
+插件通过 `defineTool` 注册四个工具，并额外导出 `./apply` 与 `./lock` 子路径：
 
-The plugin registers four tools. Lease and plan logic lives in `src/core.js`
-(no `@deepseek-ai/*` imports); the opt-in filesystem executor lives in
-`src/apply.js`, and its pluggable lock providers live in `src/lock.js`. All are
-unit-testable offline.
+- `workspace_lease`：申请、续期或释放工作区相对路径的段边界互斥租约。
+- `workspace_apply`：准备（prepare）并提交（commit）多文件 patchset；默认仅返回排序后的写入计划，配置 `apply: true` 与 `root` 后执行单文件原子写入并写入 journal。
+- `workspace_rollback`：按 journal 恢复被修改文件的备份并删除新建文件，支持幂等重跑。
+- `workspace_status`：查看当前活跃租约、已暂存 patchset 与提交状态（不回显文件正文）。
 
-### Enabling real writes
+## 权限与数据
 
-Without configuration the plugin is dry-run only. Real writes require **both**
-keys in the plugin config:
+- 默认模式下不读不写磁盘；开启 `apply: true` 与 `root` 后，仅写入规范化 `root` 内的目标路径与 `<root>/.dsh-os-lease/`（存放备份、journal 与锁文件，建议加入 `.gitignore`），并拒绝目标路径链上的任何符号链接。
+- 租约与 patchset 位于进程内存，重启即失；磁盘上的 journal 与锁文件跨进程留存，可由后续进程回滚或检查。
+- 内置实现不含凭据、遥测或外部存储；自定义 `lockProvider` 由宿主代码提供，应按普通依赖审计。
 
-```yaml
-dsh-os-lease:
-  apply: true
-  root: /srv/shared-workspace
-```
+## 限制
 
-`root` is canonicalized with `realpath` when the first write happens. Every
-patchset path must stay inside that directory; absolute paths, drive-letter
-paths, `..`, and symbolic links are refused. `verifyBefore: true` is an optional
-extra guard that rejects an apply when a caller-supplied `before` body does not
-match the file on disk. Leave `apply` absent or `false` to keep the safe
-plan-only behavior even if `root` is set.
+- **默认仅规划**：缺少 `apply: true` 与 `root` 时不写文件，无单次调用覆盖参数。
+- **跨主机锁为可选且非强分布式锁**：默认文件锁面向同机同文件系统；跨机仅在满足原子 `O_EXCL` 与低时钟漂移的 NFSv4/SMB 3.x 下可用，不支持 FUSE/云同步盘，详见 [`docs/cross-host-locks.md`](docs/cross-host-locks.md)。
+- **逐文件原子，非跨文件崩溃原子**：每文件采用临时文件 + `fsync` + `rename`，若文件间崩溃需运行 `rollback(journal)` 尽力恢复。
+- **拒绝符号链接、区分大小写、无通配符/重命名语义**：路径为工作区相对字面量，禁止 `..` 与绝对路径。
+- **journal 不自动删除**：回滚后保留以保证幂等性，需手动清理 `rolledBack` 目录。
 
-### `workspace_lease`
+## 命名核验
 
-Acquire, renew, release, or dry-run a lease. `acquire` needs `workspace`,
-`paths`, and `owner`; `renew`/`release` need `id`; `check` needs `workspace`
-and `paths`.
+2026-11-14 核验：`npm view dsh-os-lease version` 返回 404，GitHub 精确名搜索 `total_count: 0`；后续发布前应再次复核。
 
-| Action | Meaning |
-| --- | --- |
-| `acquire` | Reserve paths until `ttlMs` (default 900000 = 15 min). Fails if an active lease in the same workspace overlaps. |
-| `renew` | Extend a live lease from *now*. Expired and released leases cannot be revived. |
-| `release` | End a lease early. Releasing twice is an error. |
-| `check` | Return `{ conflict, conflicts }` without reserving anything. |
-
-Conflict is segment-aware: `src/a` overlaps `src/a`, `src/a/b`, and
-`src/a/b/c`, but not `src/ab`. Different workspace keys never conflict. Stale
-leases are marked `expired` automatically whenever the manager is touched.
-
-### `workspace_apply`
-
-Two-phase patchset handling. `action: "prepare"` needs `leaseId` and `files:
-[{ path, before?, after }]`; `before` is optional for new files.
-
-- `prepare` validates that the lease is alive, every path is covered by the
-  lease, paths are unique and workspace-relative, and no other prepared
-  patchset overlaps them. It records the before/after bodies and returns the
-  patchset. No file is touched.
-- `commit` requires the lease to still be active and transitions the patchset
-  to `committed`. It returns the **path-sorted write set**
-  `[{ path, after }]`. A second commit is an error, not a no-op.
-- With `apply: true` and `root`, commit also executes the write set: each file
-  is written to a sibling temp file, fsynced, then renamed over the target. The
-  real on-disk pre-image is saved to
-  `.dsh-os-lease/journal/<patchsetId>/backups/`, and the returned `journal`
-  describes every path. A failed apply attempts to restore the files it already
-  journaled before reporting the error.
-
-### `workspace_rollback`
-
-Takes `patchsetId`, transitions a `prepared` or `committed` patchset to
-`rolledBack`, and returns the path-sorted pre-images
-`[{ path, before? }]`. A file staged without `before` comes back without a
-`before` key, meaning "new file".
-
-When `root` is configured and `.dsh-os-lease/journal/<patchsetId>/` exists,
-rollback first restores the journal **in reverse apply order**: existing files
-are written back from their backups (temp file + fsync + rename), newly added
-files are deleted, and directories created by the apply are removed when empty.
-The journal is then marked `rolledBack`. The same `rollback()` call is
-idempotent and a second call is a no-op; the tool-level patchset transition
-still reports a double rollback as an error. Rollback is allowed even after the
-lease expired or was released, so cleanup is never blocked by a stale lease.
-
-### `workspace_status`
-
-Takes no parameters. Returns `{ now, defaultTtlMs, leases, patchsets, counts
-}`. Patchsets are summarized by path and status; file bodies are not echoed.
-The same snapshot is available from `manager.status()`.
-
-### Journal API (embedding)
-
-`src/apply.js` (published as the `dsh-os-lease/apply` subpath) exports the
-executor for hosts that want the same behavior without the tool layer:
-
-- `applyPatchset(patchset, { root, verifyBefore?, lockProvider?, lockTtlMs?, lockOwner?, fence? })`
-  → journal (fenced when the provider issues tokens; `fence` reuses a token
-  the caller acquired itself)
-- `readJournal(id, { root })` → parsed journal manifest
-- `rollback(journalPathOrJournal, { root?, fence?, fencePath? })` → rollback
-  summary (fenced only when `fence` is supplied)
-- `assertFence(root, fence, { provider?, fencePath? })` → current counter;
-  throws `FENCED` for a stale token
-
-The journal lives at
-`<root>/.dsh-os-lease/journal/<id>/journal.json`; pre-images live in
-`<root>/.dsh-os-lease/journal/<id>/backups/`. The manifest records paths,
-existence, modes, sizes, and SHA-256 hashes, but not file bodies. Failures throw
-`ApplyError` with a stable `code` such as `INVALID_PATH`, `PATH_ESCAPE`,
-`LOCKED`, `FENCED`, `ALREADY_APPLIED`, `BACKUP_MISSING`, or `ROLLBACK_FAILED`.
-A `LOCKED` error carries `details.owner` and `details.expiresAt` (`null` when
-the record has no expiry) so the caller can decide whether to wait or inspect
-the holder. `FENCED` carries `details.fence` and `details.current`; the journal
-remains on disk if a newer holder appeared mid-apply.
-
-### Lock providers
-
-Before writing, `applyPatchset` takes one lock per normalized path through a
-provider (published as the `dsh-os-lease/lock` subpath):
-
-- `FileLockProvider({ dir, fencePath? })` — one JSON lock file per key,
-  created with `wx`, containing `owner`, `token`, `fence`, and `expiresAt`.
-  Expired records are reclaimed after `expiresAt`. A successful acquire also
-  bumps the monotonic counter in `fencePath` (default `<dir>/fence`) with
-  read-increment-atomic-rename. This is the default, with
-  `dir = <root>/.dsh-os-lease/locks` and
-  `fencePath = <root>/.dsh-os-lease/fence`.
-- `MemoryLockProvider` — same contract in a `Map`, including an in-process
-  fence counter; for tests and single-process embedding only. Two instances do
-  not share state.
-- `LockProvider` — the interface (`acquire`, `renew`, `release`, `inspect`,
-  plus optional `currentFence`) for custom adapters.
-  `withLock(provider, key, fn, { ttlMs?, owner? })` wraps a callback and
-  releases on success and on throw. Redis/SQL/etcd adapters are intentionally
-  not shipped; `docs/cross-host-locks.md` sketches the interface only, with the
-  relevant clock and fencing caveats.
-
-```js
-import { applyPatchset } from 'dsh-os-lease/apply'
-import { FileLockProvider } from 'dsh-os-lease/lock'
-
-const lockProvider = new FileLockProvider({ dir: '/srv/shared/.dsh-os-lease/locks' })
-
-// Fence this apply with a token the caller already holds. Without `fence`,
-// applyPatchset uses the token issued by its own path-lock acquisitions.
-const lease = await lockProvider.acquire('src/app.js', { owner: 'host-a/agent-7' })
-await lockProvider.release(lease)
-
-await applyPatchset(patchset, {
-  root: '/srv/shared/workspace',
-  lockProvider,
-  lockTtlMs: 15 * 60 * 1000,
-  lockOwner: 'host-a/agent-7',
-  fence: lease.fence,
-})
-```
-
-The plugin config accepts the same knobs (`lockProvider`, `lockTtlMs`,
-`lockOwner`) when that provider can be constructed by the embedding host.
-
-`FileLockProvider` coordinates processes on one host, and processes on several
-hosts **only when the lock directory is on a shared filesystem (NFS/SMB) that
-honours atomic `O_EXCL` create and rename, with bounded clock skew**. Cross-host
-coordination therefore requires either that shared filesystem or a custom
-`lockProvider` backed by a shared service; the built-in local default does not
-cross hosts. It is a time-based lease, **not a strong distributed lock**. Each
-acquire issues a monotonic fencing token, and `applyPatchset`/`rollback` refuse
-a write whose token is older than the current fence (`FENCED`). That check is
-compare-then-write: it catches a holder that was already superseded, but **not**
-a holder paused between its fence check and the write. It is unsupported on
-FUSE/cloud-sync mounts. The full conditions, clock-skew math, TTL guidance,
-fencing limits, and Redis/SQL interface sketches are in
-[`docs/cross-host-locks.md`](docs/cross-host-locks.md).
-
-Typical flow:
-
-```jsonc
-// 1. Reserve a subtree
-{ "action": "acquire", "workspace": "/repo", "paths": ["src/api"], "owner": "agent-1", "ttlMs": 600000 }
-
-// 2. Stage a multi-file change
-{ "action": "prepare", "leaseId": "lease-1", "files": [
-  { "path": "src/api/routes.js", "before": "...", "after": "..." },
-  { "path": "src/api/schema.js", "after": "..." }
-] }
-
-// 3. Commit: dry-run returns writes sorted by path; with apply:true + root it
-//    also writes atomically and returns { applied: true, journal }
-{ "action": "commit", "patchsetId": "patchset-1" }
-
-// 4. Optional cleanup (after a real apply)
-{ "action": "rollback", "patchsetId": "patchset-1" }
-```
-
-## Permissions and data
-
-- **Dry-run by default.** The package performs no filesystem access unless the
-  plugin is configured with `apply: true` and `root`. It never spawns
-  processes, uses the network, or reads environment variables.
-- **With `apply: true`.** The executor reads and writes only under the
-  canonical `root`, refuses symbolic links on the target chain, and stores its
-  own state under `<root>/.dsh-os-lease/`. Treat that directory as sensitive:
-  backups contain pre-images of edited files. Add `.dsh-os-lease/` to the target
-  repository's ignore file if the workspace is a git checkout.
-- The manifest stores paths, modes, sizes, and hashes; file bodies are written
-  only to the backup files. `workspace_status` continues to echo no bodies.
-- Leases and patchsets live in memory. A plugin restart loses them; journals and
-  locks on disk survive and can be rolled back or inspected by the next process
-  with the same `root`.
-- No credentials, no telemetry, no external storage. The applier has no
-  privileges beyond the DSH process that runs it. This describes the built-in
-  providers; a custom `lockProvider` is host-supplied code and may talk to
-  whatever backing store it implements (Redis, SQL, a daemon), so review it like
-  any other dependency.
-
-## Limitations
-
-- **Default is plan-only.** Commit writes nothing unless the plugin config has
-  both `apply: true` and `root`. There is no per-call override.
-- **Cross-host locking is opt-in and not a strong distributed lock.**
-  Overlapping applies are excluded by a pluggable provider. The default file
-  provider under `<root>/.dsh-os-lease/locks/` coordinates cooperating
-  processes on the **same host and filesystem**; across hosts it is only
-  plausible when that directory is on a shared NFSv4/SMB 3.x mount with working
-  atomic `O_EXCL` create and rename, coherent directory caching, and clocks
-  whose skew is far below the TTL. It is not linearizable. Fencing rejects a
-  write after a newer token became visible, but cannot prevent a writer that
-  was paused between its fence check and its write, so it is not a substitute
-  for an external store that applies the compare-and-write atomically. It is
-  unsupported on FUSE/cloud-sync mounts. A crashed process leaves
-  a lock until its TTL expires; locks without an `expiresAt` (created by older
-  versions) must be removed manually after confirming no apply is running. Use
-  a custom provider for stronger semantics. See
-  [`docs/cross-host-locks.md`](docs/cross-host-locks.md).
-- **Per-file atomic, not multi-file crash-atomic.** Each file is temp-file +
-  fsync + rename, but a crash between files leaves a partially applied tree.
-  The journal is marked `applying`; run `rollback(journal)` to restore it.
-  Recovery is best effort, not a transactional filesystem.
-- **Caller-provided pre-images are advisory by default.** The applier always
-  backs up the real on-disk pre-image, but it compares a supplied `before` only
-  when `verifyBefore: true`.
-- **Symbolic links are refused.** A link anywhere on the target chain is
-  rejected even if it resolves inside `root`, because rename would replace the
-  link rather than its target. Path checks are not atomic against a hostile
-  process mutating directories concurrently (TOCTOU); use an OS sandbox for
-  adversarial workloads.
-- **In-process leases.** There is no cross-process or cross-host *lease* view.
-  Two DSH processes do not see each other's lease/patchset state; the applier
-  locks coordinate file application only among processes that share the
-  provider's storage (one host by default; a correctly configured shared FS for
-  cross-host use).
-- **No persistence of leases.** Restarting DSH drops all lease and patchset
-  state; expired workspaces are reclaimed only as a new process sees them.
-- **Case-sensitive.** Paths differing only by case are distinct. On
-  case-insensitive filesystems, two such leases can both exist.
-- **No globs, symlink resolution, rename, or deletion semantics.** Paths are
-  literal workspace-relative strings; `..` and absolute paths are rejected.
-  Deletion exists only as rollback of files that the journal created.
-- **TTL is clock-based.** The default clock is `Date.now()`; callers may inject
-  a clock for tests. Both lease and lock expiry follow the local clock, and
-  neither has a heartbeat/dead-agent detector; keep clock skew far below the
-  TTL (see [`docs/cross-host-locks.md`](docs/cross-host-locks.md)).
-- **No merge or nested transactions.** A prepared patchset must be committed or
-  rolled back before another patchset may touch overlapping paths.
-- **Rollback assumes journaled paths are not edited externally.** It restores
-  every journaled entry (existing files from backup, new files deleted), which is
-  what makes a crash-partial apply recoverable. Locks coordinate applies, not
-  external editors or a human changing files while a rollback runs. Rollback
-  itself does not take the per-path locks: do not run it concurrently with an
-  apply on the same paths.
-- **Journals accumulate.** Rollback does not delete the journal directory, so
-  `readJournal`/`rollback` remain idempotent. Remove a `rolledBack` journal
-  manually if you want to reclaim space.
-
-## Naming verification
-
-Checked on **2026-11-14**:
-
-- `npm view dsh-os-lease version` → **404** (`E404 Not Found`,
-  `registry.npmjs.org/dsh-os-lease` still unclaimed).
-- GitHub repository search `q=dsh-os-lease in:name` →
-  `"total_count": 0` (`api.github.com/search/repositories`).
-
-Both checks should be repeated immediately before any publish; registry and
-repository names can be claimed at any time.
-
-## Tests
+## 测试
 
 ```sh
 node --test packages/dsh-os-lease/test/*.test.js
 ```
 
-63 tests cover leases (acquire/release, TTL expiry, prefix conflicts, workspace
-isolation, lease lifetime at commit), patchset planning (prepare/commit
-sorting, duplicate transitions, prepared-patchset overlap, status counts), the
-lock layer (acquire/conflict/expiry-reclaim/release/renew/`withLock` on both
-`FileLockProvider` and `MemoryLockProvider`, token-checked stale handles, two
-file providers sharing one directory, legacy lock files without expiry,
-concurrent acquirers, monotonic fences, stale candidate reclaim, malformed
-fence files, and custom-provider config wiring), and the applier
-(write/read journals, atomic mode-preserving
-replacement, path and symlink escape rejection, rollback restore/delete,
-idempotent rollback, missing backup errors, duplicate journal ids, default and
-injected per-path lock providers with `owner`/`expiresAt` in `LOCKED`,
-`verifyBefore`, stale/current fences on apply and rollback, per-write fence
-re-checks, and the dry-run/apply/rollback tool wiring).
+63 项离线单测覆盖租约互斥/过期、patchset 两阶段规划、文件/内存锁与单调 fencing token，以及原子落盘、路径逃逸拒绝、符号链接拒绝与幂等回滚。
 
-## License
+## 许可
 
-[Apache-2.0](./LICENSE). This is a community project, not an official DeepSeek
-product. It is provided as-is, with no SLA or support guarantee.
+[Apache-2.0](./LICENSE)。社区独立项目，非 DeepSeek 官方产品，按现状提供，无 SLA 或支持保证。
 
 ## DSH 兼容性
 

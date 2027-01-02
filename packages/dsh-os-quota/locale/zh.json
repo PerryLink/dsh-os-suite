@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-quota",
+  "description": "面向 DSH Agent 的 token/job/磁盘配额治理插件：准入判定、可选执行前拦截、自动会话计量与上下文压力门禁。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

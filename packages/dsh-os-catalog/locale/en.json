@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-catalog",
+  "description": "Intent-based local capability catalog for DSH agents: search, preflight, and register tool, plugin, MCP, and skill manifests.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

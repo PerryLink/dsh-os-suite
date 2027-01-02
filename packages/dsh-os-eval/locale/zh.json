@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-eval",
+  "description": "面向 DSH Agent 的回归评测门禁插件：用例定义、录制/实时会话回放、基线对比与 CI 裁决。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}
