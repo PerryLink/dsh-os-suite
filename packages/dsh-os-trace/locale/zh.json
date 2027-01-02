@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-trace",
+  "description": "面向 DSH Agent 运行的因果审计与 SHA-256 防篡改证据包插件，支持脱敏、HMAC 签名与离线 OTLP/JSON 互操作。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

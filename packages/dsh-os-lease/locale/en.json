@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-lease",
+  "description": "Workspace lease intents, pluggable locks, and multi-file transaction plans for parallel DSH agents, dry-run by default with rollback journals.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

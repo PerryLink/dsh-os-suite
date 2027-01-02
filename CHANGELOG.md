@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.8] - 2027-01-02
+
+### Changed
+- Docs: standardize 11-language READMEs with version labels, add market docs, and add the 11-language README gate.
+- Release: bump all six workspaces to 0.2.8 in lockstep and refresh `package-lock.json`.
+
 ## [0.2.7] - 2026-12-29
 
 ### Changed

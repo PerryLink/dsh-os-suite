@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-registry",
+  "description": "Local service and port registry for dev servers started by DSH agents, with TTL leases.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

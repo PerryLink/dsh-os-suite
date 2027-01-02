@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-eval",
+  "description": "Regression eval gates for DSH agents: declarative cases, recorded/live session grading, baseline comparison, and CI verdicts.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

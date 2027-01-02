@@ -1,6 +1,6 @@
 {
   "name": "dsh-os-lease",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "Workspace lease intents, pluggable locks, and multi-file transaction plans for parallel DSH agents.",
   "type": "module",
   "license": "Apache-2.0",
@@ -13,8 +13,19 @@
   "files": [
     "src",
     "docs",
+    "locale",
     "cordis.patch.yml",
     "README.md",
+    "README-zh-TW.md",
+    "README-en.md",
+    "README-ja.md",
+    "README-ko.md",
+    "README-hi.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-fr.md",
+    "README-de.md",
+    "README-ru.md",
     "DESIGN.md",
     "LICENSE"
   ],

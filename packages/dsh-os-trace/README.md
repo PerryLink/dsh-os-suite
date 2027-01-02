@@ -1,15 +1,14 @@
 # dsh-os-trace
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Community project. Not affiliated with, sponsored by, or endorsed by DeepSeek.** Apache-2.0. No SLA, no warranty.
-
 
 > 给 DSH Agent 运行提供**因果审计**与**防篡改证据包**：把 run 里发生的事连成父子链，记录 SHA-256 哈希链，并能导出、脱敏、校验。
 >
 > Causal audit and tamper-evident evidence bundles for DSH agent runs.
 
-**状态：0.2.7 兼容版本已准备（待发布）；npm 上的 0.2.6 已包含实时事件采集、HMAC 签名、OTLP/JSON 导入导出与 W3C `traceparent` 字符串互操作。** 社区项目，非 DeepSeek 官方项目，Apache-2.0，无 SLA。
+**状态：仓库当前版本 `0.2.8`（尚未发布至 npm）；npm 最新已发布版本为 `0.2.7`（已包含实时事件采集、HMAC 签名、OTLP/JSON 导入导出与 W3C `traceparent` 字符串互操作）。** 社区项目，非 DeepSeek 官方项目，Apache-2.0，无 SLA。
 
 ## 为什么
 
@@ -24,29 +23,27 @@ DSH 的 session 日志能回答「发生过什么」，但很难直接回答下�
 
 ## 安装
 
-要求 Node.js 24+、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。纯 ESM JavaScript + JSDoc，无构建步骤。
+要求 Node.js `^24.22.3 || >=26.13.1`、DSH `>=0.2.2-rc.3 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`。纯 ESM JavaScript + JSDoc，无构建步骤。
 
-npm 发布后：
+从 npm 安装已发布版本（最新 `0.2.7`）：
 
 ```sh
-dsh plugin --profile <your-profile> add dsh-os-trace
-dsh --profile <your-profile>
+dsh plugin --profile <name> add dsh-os-trace
+dsh --profile <name>
 ```
 
-从本仓库本地安装（当前可用）：
+从本仓库本地安装（仓库当前版本 `0.2.8`，尚未发布至 npm）：
 
 ```sh
-cd 04-build/dsh-os-suite
 npm install
-
-dsh plugin --profile <your-profile> add ./packages/dsh-os-trace
-dsh --profile <your-profile> --dump-config   # 应出现 "# == dsh-os-trace" 层
+dsh plugin --profile <name> add ./packages/dsh-os-trace
+dsh --profile <name> --dump-config   # 应出现 "# == dsh-os-trace" 层
 ```
 
 移除：
 
 ```sh
-dsh plugin --profile <your-profile> remove dsh-os-trace
+dsh plugin --profile <name> remove dsh-os-trace
 ```
 
 ### 数据从哪来

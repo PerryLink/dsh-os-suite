@@ -1,0 +1,7 @@
+{
+  "name": "dsh-os-registry",
+  "description": "面向 DSH Agent 开发服务器的本地服务与端口注册表，支持租约登记与 TTL 自动回收。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

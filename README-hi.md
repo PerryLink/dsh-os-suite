@@ -9,11 +9,11 @@
 
 **DSH ([DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)) की जिन परतों की कमी है, उनके लिए छह गवर्नेंस प्लगइन: कारण-आधारित ट्रेस, workspace leases, सलाहकारी कोटा, eval गेट, capability catalog और service registry।**
 
-*कौन चल रहा है, क्या खपत कर रहा है, कोई बात क्यों हुई, crash के बाद कैसे जारी रखें, कौन X कर सकता है, और किसी बदलाव ने चीज़ें बिगाड़ीं या नहीं — छह `defineTool` पैकेजों में 26 टूल, core logic offline, 5 host-service integration टेस्ट, वर्तमान संस्करण `0.2.7`।*
+*कौन चल रहा है, क्या खपत कर रहा है, कोई बात क्यों हुई, crash के बाद कैसे जारी रखें, कौन X कर सकता है, और किसी बदलाव ने चीज़ें बिगाड़ीं या नहीं — छह `defineTool` पैकेजों में 26 टूल, core logic offline, 5 host-service integration टेस्ट, वर्तमान संस्करण `0.2.8`।*
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-29).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2027-01-02).
 
-[English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · **हिन्दी**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 [![CI](https://github.com/PerryLink/dsh-os-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/dsh-os-suite/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -22,7 +22,7 @@
 </div>
 
 > **समुदाय परियोजना। DeepSeek से कोई संबद्धता, प्रायोजन या समर्थन नहीं।**
-> Apache-2.0। कोई SLA नहीं, कोई वारंटी नहीं। प्रारंभिक MVP; npm latest `0.2.6` (2026-12-19), वर्तमान संस्करण `0.2.7` (2026-12-29)।
+> Apache-2.0। कोई SLA नहीं, कोई वारंटी नहीं। प्रारंभिक MVP; npm latest `0.2.7` (2026-12-29), वर्तमान संस्करण `0.2.8` (2027-01-02)।
 
 DSH में agent OS के अंग पहले से मौजूद हैं — sessions, टूल, agent loop, sandbox, approvals, jobs, teams, worktrees, MCP। जो नहीं है वह **तंत्रिका तंत्र** है: कौन चल रहा है, क्या खपत कर रहा है, कोई बात क्यों हुई, crash के बाद कैसे जारी रखें, कौन X कर सकता है, और किसी बदलाव ने चीज़ें बिगाड़ीं या नहीं। ये छह पैकेज उसी परत को पूरा करते हैं, कोई नया UI skin या फ़ाइल खोज नहीं।
 
@@ -47,19 +47,19 @@ DSH में agent OS के अंग पहले से मौजूद ह�
 
 *संरचना: छह पैकेज → 26 टूल → एक केवल-पढ़ने वाली परत; `trace_*` कारण-श्रृंखला दर्ज करता है, `workspace_*` multi-file बदलावों की योजना बनाकर लागू करता है, `quota_*` admission तय करता है, `eval_*` baselines के विरुद्ध गेट लगाता है, `capability_*` बताता है कौन X कर सकता है और `service_*` स्थानीय ports पर नज़र रखता है। डायग्राम के अंदर केवल असली टूल और पैकेज नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
 
-## स्थिति (2026-12-29)
+## स्थिति (2027-01-02)
 
 - **288/288 टेस्ट पास** (`npm test`; छह पैकेज)।
 - **ब्रांच सुरक्षा**: `main` के लिए PR, CI/CodeQL checks और अद्यतन ब्रांच ज़रूरी; force push और deletion बंद हैं।
 - **रिलीज़ provenance**: प्रकाशित GitHub releases में npm attestations से बना `.intoto.jsonl` asset होता है (`v0.2.4` से मैनुअल, आगे स्वतः `.github/workflows/release-provenance.yml` से)।
-- **रिलीज़ auth**: npm Trusted Publishing (OIDC), `v0.2.6` release से सत्यापित; पुराना `NPM_TOKEN` secret हटा दिया गया है। चरण/इतिहास: [`docs/trusted-publishing.md`](docs/trusted-publishing.md)।
+- **रिलीज़ auth**: npm Trusted Publishing (OIDC), `v0.2.7` release से सत्यापित; पुराना `NPM_TOKEN` secret हटा दिया गया है। चरण/इतिहास: [`docs/trusted-publishing.md`](docs/trusted-publishing.md)।
 - **Host-service integration**: पाँच टेस्ट असली DSH `0.3.0-rc.4` service पैकेज माउंट करते हैं (Cordis 4.2.1 Context, ToolRuntime, NativeToolRegistry, SessionData, SessionStore, SessionProjectionRegistry, SQLite SessionQuery engine, TokenMeter) और quota denial, trace spans, eval live reads तथा token-meter pressure सत्यापित करते हैं; चलाएँ `npm run test:integration`।
 - **कवरेज गेट**: lines 85% / functions 80% / branches 70% (`npm run test:coverage`)।
 - **26 टूल** `defineTool` से रजिस्टर होते हैं; छहों entry एक fake Cordis context के अंदर import और `apply()` करते हैं।
 - **नाम सत्यापित**: `npm view <name>` → E404; GitHub exact-name खोज → 0 (2026-11-15)। देखें [NAME-CHECK.md](NAME-CHECK.md)।
 - **प्री-रिलीज़ ऑडिट**: [AUDIT.md](AUDIT.md) (ऐतिहासिक, 0.1.x); तीनों findings 0.2.x में ठीक किए गए।
-- **असली इंस्टॉल सत्यापित** एक अलग `DSH_HOME` में: छहों tarball `dsh plugin --profile web add` से इंस्टॉल होते हैं, और `--dump-config` छहों entries दिखाता है (अंतिम बार `0.2.6` के लिए सत्यापित; `0.2.7` profile smoke pending है)।
-- **प्रकाशित**: npm latest `0.2.6` (2026-12-19); `0.2.7` compatibility release तैयार है और publication pending है (2026-12-29)।
+- **असली इंस्टॉल सत्यापित** एक अलग `DSH_HOME` में: छहों tarball `dsh plugin --profile web add` से इंस्टॉल होते हैं, और `--dump-config` छहों entries दिखाता है (अंतिम बार `0.2.7` के लिए सत्यापित; `0.2.8` profile smoke pending है)।
+- **प्रकाशित**: npm latest `0.2.7` (2026-12-29); `0.2.8` compatibility release तैयार है और publication pending है (2027-01-02)।
 
 ## इंस्टॉल
 
@@ -76,7 +76,7 @@ dsh plugin --profile web add dsh-os-registry
 
 ![dsh-os-suite टेस्ट रन: छह पैकेजों पर `node --test --test-reporter=tap` का असली आउटपुट (288 टेस्ट, 288 पास, 0 फेल, जिसमें 637-span असली fixture और trace_why शामिल हैं), फिर 5 host-service integration टेस्ट और `npm run check:docs`](docs/assets/dsh-os-suite-demo.gif)
 
-*एनिमेटेड: 2026-11-21 को इस checkout में `node --test --test-reporter=tap` का असली आउटपुट (288 टेस्ट), `test:integration` (5 टेस्ट) और `npm run check:docs`। status अनुभाग 2026-12-29 compatibility refresh दर्शाता है।*
+*एनिमेटेड: 2026-11-21 को इस checkout में `node --test --test-reporter=tap` का असली आउटपुट (288 टेस्ट), `test:integration` (5 टेस्ट) और `npm run check:docs`। status अनुभाग 2027-01-02 compatibility refresh दर्शाता है।*
 
 
 ```sh
